@@ -796,7 +796,7 @@ body:has(#askprof li) .toc a.toc-ask{border-color:var(--none);color:var(--none);
 .vs__b.is-on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
 .vs__b--none{text-decoration:line-through;color:var(--muted)}
 .vs__b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-/* 各章狀態、兩層導覽、fsQCA 版與已刪除文獻的開關 */
+/* 各章狀態、兩層導覽、已刪除文獻的開關 */
 .status{margin:0 0 1.3rem}
 .status .qi th,.status .qi td{white-space:nowrap}
 .status .qi td:first-child{font-weight:600}
@@ -816,7 +816,6 @@ body:has(#askprof li) .toc a.toc-ask{border-color:var(--none);color:var(--none);
 .toc__btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .toc__sub{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin-top:.6rem;padding:.65rem .75rem;border:1px solid var(--rule-soft);border-radius:3px;background:var(--surface)}
 .toc__sub[hidden]{display:none}
-body:not(.show-fsq) #frag-s3f,body:not(.show-fsq) #frag-s4f{display:none}
 body:not(.show-gone) .is-gone{display:none}
 
 .vs__p{margin:.1rem 0 .7rem;padding:.5rem .7rem;border-left:2px solid var(--accent);background:var(--sunken);font-size:.92rem;line-height:1.75;color:var(--ink-2);overflow-wrap:anywhere}
@@ -851,18 +850,16 @@ body:not(.show-gone) .is-gone{display:none}
     <table class="qi">
       <thead><tr><th>章</th><th>版本</th><th>文獻</th><th>證據</th><th>組員待查證</th><th>Notion</th></tr></thead>
       <tbody>
-      <tr data-pre="s1" data-frags="s1" data-fsq=""><td><a href="#s11">第一章 緒論</a></td><td class="status__num">v1.8</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/42f95422bcd1813cafadd44c5056708b" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s2" data-frags="s21 s22 s23" data-fsq=""><td><a href="#s2cap">第二章 文獻探討</a></td><td class="status__num">v1.9</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/42f95422bcd181ce805ed05ac2e7f626" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s3" data-frags="s3" data-fsq="s3f"><td><a href="#s3">第三章 研究方法</a></td><td class="status__num">v1.5</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/41a95422bcd18026ba9ccffb0f90e564" target="_blank" rel="noopener noreferrer">不含 ↗</a> · <a href="https://app.notion.com/p/41c95422bcd181519817ddbee84bb495" target="_blank" rel="noopener noreferrer">有 fsQCA ↗</a></td></tr>
-      <tr data-pre="s4" data-frags="s4" data-fsq="s4f"><td><a href="#s4">第四章 研究結果</a></td><td class="status__num">v1.2</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/41a95422bcd180cd85a3ed57e7decf6d" target="_blank" rel="noopener noreferrer">不含 ↗</a> · <a href="https://app.notion.com/p/41c95422bcd181fb86ccf2c183bc17e8" target="_blank" rel="noopener noreferrer">有 fsQCA ↗</a></td></tr>
-      <tr data-pre="s5" data-frags="s5" data-fsq=""><td><a href="#s5">第五章 結論與建議</a></td><td class="status__num">v1.2</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43095422bcd18107b462cb6ada6dfccc" target="_blank" rel="noopener noreferrer">不含 ↗</a> · <a href="https://app.notion.com/p/41995422bcd180dbbacbd41b911dd04c" target="_blank" rel="noopener noreferrer">有 fsQCA ↗</a></td></tr>
+      <tr data-pre="s1" data-frags="s1"><td><a href="#s11">第一章 緒論</a></td><td class="status__num">v1.10</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd1816c9c4bd0bfc719b2ee" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s2" data-frags="s21 s22 s23"><td><a href="#s2cap">第二章 文獻探討</a></td><td class="status__num">v1.11</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd18100b929e53c7ab035dc" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s3" data-frags="s3 s3f"><td><a href="#s3">第三章 研究方法</a></td><td class="status__num">v1.7</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd181fc891eddb8d407355f" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s4" data-frags="s4 s4f"><td><a href="#s4">第四章 研究結果</a></td><td class="status__num">v1.4</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd18118b154c55d7db7a999" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s5" data-frags="s5"><td><a href="#s5">第五章 結論與建議</a></td><td class="status__num">v1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd1810182b7ef8f9ad9b0ea" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
       </tbody>
     </table>
   </div>
   <div class="viewbar">
-    <button type="button" class="revbar__hide" id="tg-fsq" aria-pressed="false">顯示 fsQCA 版多出的條目</button>
     <button type="button" class="revbar__hide" id="tg-gone" aria-pressed="false">顯示已刪除的文獻</button>
-    <span class="status__sub" id="viewbar-note"></span>
   </div>
 </section>
 
@@ -913,7 +910,7 @@ body:not(.show-gone) .is-gone{display:none}
   </div>
   <div class="legend__cell">
     <span class="legend__k">版本基準</span>
-    <span class="legend__v">每節開頭載明所依據的版本。預印本與正式出版版分頁不同者，另列版本對照。第二章條目左欄的版本選單（v1.9、v1.8）可切換論文最新兩版的同一句，以目前引文的版本 v1.9 為基準：底色是該版才有的字，劃線是基準版有、該版沒有的字。</span>
+    <span class="legend__v">每節開頭載明所依據的版本。預印本與正式出版版分頁不同者，另列版本對照。第二章條目左欄的版本選單（v1.11、v1.9）可切換論文最新兩版的同一句，以目前引文的版本 v1.11 為基準：底色是該版才有的字，劃線是基準版有、該版沒有的字。</span>
   </div>
   <div class="legend__cell">
     <span class="legend__k">查證原則</span>
@@ -938,23 +935,23 @@ body:not(.show-gone) .is-gone{display:none}
     <table class="qi">
       <thead><tr><th>條目</th><th>論文位置</th><th>論文句子</th><th>文獻</th><th>原文在哪</th><th class="vchk__th">已查</th></tr></thead>
       <tbody>
-        <tr data-vid="s4-U"><td class="loc"><a href="#s4-U">s4-U</a></td><td>4.2</td><td>自我評價較高者，其行為較不受工作角色條件影響</td><td>Pierce 等人 (1993)</td><td class="loc">印刷 p.271（PDF p.2）摘要；印刷 p.283（PDF p.14）討論第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s4-U 已查證"></td></tr>
-        <tr data-vid="s4-V"><td class="loc"><a href="#s4-V">s4-V</a></td><td>4.2</td><td>一般自我效能會減弱認知需求對認知努力之正向效果</td><td>Pillai 等人 (2011)</td><td class="loc">印刷 p.127（PDF p.1）摘要；印刷 p.133（PDF p.7）Discussion 第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s4-V 已查證"></td></tr>
+        <tr data-vid="s214-AG"><td class="loc"><a href="#s214-AG">s214-AG</a></td><td>2.1.3</td><td>個體會以系統的輸出取代警覺性的監控與決策，即自動化偏誤</td><td>Skitka 等人 (1999)</td><td class="loc">印刷 p.992（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s214-AG 已查證"></td></tr>
+        <tr data-vid="s3-W"><td class="loc"><a href="#s3-W">s3-W</a></td><td>3.2</td><td>團隊層次的現象若取決於各成員所擁有的知識，即可在個體層次衡量</td><td>Lewis (2003)</td><td class="loc">印刷 pp.590–591（PDF pp.4–5）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s3-W 已查證"></td></tr>
         <tr data-vid="s4-W"><td class="loc"><a href="#s4-W">s4-W</a></td><td>4.3</td><td>為檢視負向調節是否源自量尺上限或HOI之曲線關係，加入HOI之二次項</td><td>Ganzach (1997)</td><td class="loc">印刷 p.235（PDF p.1）摘要 (a)、(c)</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s4-W 已查證"></td></tr>
-        <tr data-vid="s4-X"><td class="loc"><a href="#s4-X">s4-X</a></td><td>4.2</td><td>GAI能重現團隊合作之部分好處，部分原本須向組員請教之事可能改由GAI處理</td><td>Dell'Acqua 等人 (2026)</td><td class="loc">見 2.1 I 條、J2 條（印刷 p.1217、pp.1224–1225）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s4-X 已查證"></td></tr>
-        <tr data-vid="s5-A"><td class="loc"><a href="#s5-A">s5-A</a></td><td>5.2.1</td><td>受試者面對錯誤的AI解釋時傾向過度相信</td><td>Si 等人 (2024)</td><td class="loc">印刷 p.1464（PDF p.6）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-A 已查證"></td></tr>
-        <tr data-vid="s5-B"><td class="loc"><a href="#s5-B">s5-B</a></td><td>5.2.1</td><td>模型出錯時過度依賴其內容，多數（60%）只查詢一次便做出決定</td><td>Spatharioti 等人 (2025)</td><td class="loc">PDF p.10；另見 p.7、p.1 摘要</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-B 已查證"></td></tr>
-        <tr data-vid="s5-C"><td class="loc"><a href="#s5-C">s5-C</a></td><td>5.2.1</td><td>演算法懈怠之實驗比較並未達統計顯著</td><td>Inuwa-Dutse 等人 (2023)</td><td class="loc">PDF p.8（Fig. 7 附近）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-C 已查證"></td></tr>
-        <tr data-vid="s5-D"><td class="loc"><a href="#s5-D">s5-D</a></td><td>5.2.2、5.5</td><td>過程當責也未必總是優於結果當責</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.210（PDF p.7）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-D 已查證"></td></tr>
-        <tr data-vid="s5-E"><td class="loc"><a href="#s5-E">s5-E</a></td><td>5.2.3</td><td>概念性論文，討論高風險AI系統中指定監督者之情境</td><td>Sterz 等人 (2024)</td><td class="loc">印刷 p.2495、p.2497、pp.2502–2503（PDF p.1、p.3、pp.8–9）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-E 已查證"></td></tr>
-        <tr data-vid="s5-F"><td class="loc"><a href="#s5-F">s5-F</a></td><td>5.2.4</td><td>部屬的能力、經驗與訓練可以替代主管提供工作結構之領導行為；僅作初步檢驗，未檢定交互作用</td><td>Kerr 與 Jermier (1978)</td><td class="loc">印刷 p.375 摘要、p.387、p.392 註 5（PDF p.1、p.13、p.18）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-F 已查證"></td></tr>
-        <tr data-vid="s5-G"><td class="loc"><a href="#s5-G">s5-G</a></td><td>5.2.4</td><td>一項資源存在時，另一項資源之效果較小</td><td>Ross 與 Mirowsky (2006)</td><td class="loc">印刷 p.1402（PDF p.3）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-G 已查證"></td></tr>
-        <tr data-vid="s5-H"><td class="loc"><a href="#s5-H">s5-H</a></td><td>5.2.4</td><td>與是否接受AI建議有關的是使用者對自己的信心，而非對AI的信心</td><td>Chong 等人 (2022)</td><td class="loc">p.1 摘要、p.6（PDF 頁＝印刷頁）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-H 已查證"></td></tr>
+        <tr data-vid="s5-A"><td class="loc"><a href="#s5-A">s5-A</a></td><td>5.1.1</td><td>近期以GAI為對象的行為實驗，依賴GAI者較少查證</td><td>Si 等人 (2024)</td><td class="loc">印刷 p.1464（PDF p.6）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-A 已查證"></td></tr>
+        <tr data-vid="s5-B"><td class="loc"><a href="#s5-B">s5-B</a></td><td>5.1.1</td><td>近期以GAI為對象的行為實驗，依賴GAI者較少查證</td><td>Spatharioti 等人 (2025)</td><td class="loc">PDF p.10；另見 p.7、p.1 摘要</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-B 已查證"></td></tr>
+        <tr data-vid="s5-C"><td class="loc"><a href="#s5-C">s5-C</a></td><td>5.1.1</td><td>演算法懈怠之實驗比較並未達統計顯著</td><td>Inuwa-Dutse 等人 (2023)</td><td class="loc">PDF p.8（Fig. 7 附近）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-C 已查證"></td></tr>
+        <tr data-vid="s5-D"><td class="loc"><a href="#s5-D">s5-D</a></td><td>5.1.2、5.4</td><td>過程當責也未必總是優於結果當責</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.210（PDF p.7）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-D 已查證"></td></tr>
+        <tr data-vid="s5-E"><td class="loc"><a href="#s5-E">s5-E</a></td><td>5.1.3</td><td>概念性論文，討論高風險AI系統中指定監督者之情境</td><td>Sterz 等人 (2024)</td><td class="loc">印刷 p.2495、p.2497、pp.2502–2503（PDF p.1、p.3、pp.8–9）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-E 已查證"></td></tr>
+        <tr data-vid="s5-H"><td class="loc"><a href="#s5-H">s5-H</a></td><td>5.1.4</td><td>是否接受AI建議有關的是使用者對自己的信心</td><td>Chong 等人 (2022)</td><td class="loc">p.1 摘要、p.6（PDF 頁＝印刷頁）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-H 已查證"></td></tr>
         <tr data-vid="s5-I"><td class="loc"><a href="#s5-I">s5-I</a></td><td>5.4</td><td>共同方法變異只會壓低交互作用而不會製造交互作用；兩項假設與社會期許的例外</td><td>Siemsen 等人 (2010)</td><td class="loc">印刷 p.469、p.459、p.472（PDF p.15、p.5、p.18）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-I 已查證"></td></tr>
+        <tr data-vid="s5-J"><td class="loc"><a href="#s5-J">s5-J</a></td><td>5.1.3</td><td>部分原本須向組員請教之事也可能改由GAI處理</td><td>Dell'Acqua 等人 (2026)</td><td class="loc">見 2.1 I 條、J2 條（印刷 p.1217、pp.1224–1225）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-J 已查證"></td></tr>
+        <tr data-vid="s5-K"><td class="loc"><a href="#s5-K">s5-K</a></td><td>5.1.3</td><td>以團隊為單位衡量溝通</td><td>Hoegl 與 Gemuenden (2001)</td><td class="loc">印刷 p.441（PDF p.7）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-K 已查證"></td></tr>
+        <tr data-vid="s5-L"><td class="loc"><a href="#s5-L">s5-L</a></td><td>5.1.3</td><td>社會臨場感可預測成員相互依賴之意願</td><td>Siemon 等人 (2026)</td><td class="loc">印刷 p.534（PDF p.20）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-L 已查證"></td></tr>
+        <tr data-vid="s5-M"><td class="loc"><a href="#s5-M">s5-M</a></td><td>5.1.4</td><td>自我評價較高者，其行為較不受工作角色條件影響</td><td>Pierce 等人 (1993)</td><td class="loc">印刷 p.271（PDF p.2）摘要；印刷 p.283（PDF p.14）討論第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-M 已查證"></td></tr>
+        <tr data-vid="s5-N"><td class="loc"><a href="#s5-N">s5-N</a></td><td>5.1.4</td><td>一般自我效能也會減弱認知需求對認知努力之正向效果</td><td>Pillai 等人 (2011)</td><td class="loc">印刷 p.127（PDF p.1）摘要；印刷 p.133（PDF p.7）Discussion 第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-N 已查證"></td></tr>
         <tr data-vid="s221-AI"><td class="loc"><a href="#s221-AI">s221-AI</a></td><td>2.2</td><td>實際生產力與潛在生產力之間的落差可歸因於有缺陷的社會歷程</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.372（PDF p.2）前言第二段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AI 已查證"></td></tr>
         <tr data-vid="s221-AJ"><td class="loc"><a href="#s221-AJ">s221-AJ</a></td><td>2.2</td><td>歷程損失可能來自協調不足，或者動機下降</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.378（PDF p.8）Study II 第一段；印刷 p.372（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AJ 已查證"></td></tr>
-        <tr data-vid="s221-AK"><td class="loc"><a href="#s221-AK">s221-AK</a></td><td>2.2</td><td>排除協調損失之後，個人表現仍然下降</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.371（PDF p.1）摘要；印刷 p.378（PDF p.8）；印刷 p.382（PDF p.12）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AK 已查證"></td></tr>
-        <tr data-vid="s221-AL"><td class="loc"><a href="#s221-AL">s221-AL</a></td><td>2.2</td><td>Ringelmann的拉繩實驗發現共同拉繩的人數愈多，每位成員的平均表現愈低</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.371（PDF p.1）摘要第一句</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AL 已查證"></td></tr>
       </tbody>
     </table>
   </div>
@@ -1007,7 +1004,7 @@ body:not(.show-gone) .is-gone{display:none}
   <p class="subhead">三、測量模型</p>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>構面</th><th>α</th><th>CR（ρc）</th><th>AVE</th><th>最低負荷量</th></tr></thead>
-    <tbody><tr><td>當責</td><td>.815</td><td>.869</td><td>.572</td><td>.703（A3）</td></tr><tr><td>AD</td><td>.890</td><td>.913</td><td>.725</td><td>.768（AD2）</td></tr><tr><td>HOI</td><td>.868</td><td>.910</td><td>.716</td><td>.810（HOI1）</td></tr><tr><td>HRS</td><td>.834</td><td>.888</td><td>.666</td><td>.761（HRS1）</td></tr><tr><td>IEC</td><td>.699</td><td>.831</td><td>.622</td><td>.740（IEC2）</td></tr><tr><td>TII</td><td>.815</td><td>.868</td><td>.626</td><td>.668（TII2）</td></tr></tbody>
+    <tbody><tr><td>當責</td><td>.815</td><td>.869</td><td>.572</td><td>.703（AC3）</td></tr><tr><td>AD</td><td>.890</td><td>.913</td><td>.725</td><td>.768（AD2）</td></tr><tr><td>HOI</td><td>.868</td><td>.910</td><td>.716</td><td>.810（HOI1）</td></tr><tr><td>HRS</td><td>.834</td><td>.888</td><td>.666</td><td>.761（HRS1）</td></tr><tr><td>IEC</td><td>.699</td><td>.831</td><td>.622</td><td>.740（IEC2）</td></tr><tr><td>TII</td><td>.815</td><td>.868</td><td>.626</td><td>.668（TII2）</td></tr></tbody>
   </table></div>
   <p style="font-size:.88rem;color:var(--ink-2)">門檻：α、CR &gt; .70（探索性研究 .60–.70 可接受）；AVE &gt; .50；負荷量 &gt; .70（.40–.70 可接受）（Hair 等人，2022）。IEC 的 α 為 .699，寫成 .70；TII2 負荷量 .668。區辨效度：HTMT 最高為 IEC–TII .831，95% CI [.682, .968]，低於 .85 且上限小於 1；其次為 IEC–HOI .773。</p>
   <p style="font-size:.88rem;color:var(--ink-2)">共同方法偏誤：Kock（2015）完全共線性 VIF（SmartPLS 加隨機變數 RANDOMX 為依變項，六個構面同時預測）介於 1.052（AD）至 2.560（IEC），均 ≤ 3.3（<a class="xref" href="#s4-K">見第四章 Kock 條目</a>）。</p>
@@ -1587,7 +1584,7 @@ function initRevbar(){
 </script>
 <script>
 function initView(){
-  var body=document.body, bF=document.getElementById('tg-fsq'), bG=document.getElementById('tg-gone'), note=document.getElementById('viewbar-note');
+  var body=document.body, bG=document.getElementById('tg-gone');
   function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function qn(sel){return document.querySelectorAll(sel).length;}
@@ -1618,14 +1615,11 @@ function initView(){
       if(b) b.textContent=sec.querySelectorAll(live+' > .entry__rail .chip--'+k).length;
     });
   });
-  var nGone=qn('.srchead--gone')+qn('article.entry--gone'), nFsq=qn('#frag-s3f article.entry, #frag-s4f article.entry');
+  var nGone=qn('.srchead--gone')+qn('article.entry--gone');
   bG.textContent='顯示已刪除的文獻與條目（'+nGone+'）';
-  bF.textContent='顯示 fsQCA 版多出的條目（'+nFsq+'）';
   function count(){
-    var fsq=body.classList.contains('show-fsq');
     [].forEach.call(document.querySelectorAll('#status tbody tr'),function(tr){
       var ids=tr.getAttribute('data-frags').split(' ');
-      if(fsq&&tr.getAttribute('data-fsq')) ids.push(tr.getAttribute('data-fsq'));
       var src=0, ent=0;
       ids.forEach(function(id){src+=qn('#frag-'+id+' .srchead:not(.srchead--gone)'); ent+=qn('#frag-'+id+' article.entry:not(.entry--gone)');});
       var pre=tr.getAttribute('data-pre'), todo=0;
@@ -1639,20 +1633,16 @@ function initView(){
     });
     var a=document.querySelector('[data-n="newev"]'); if(a) a.textContent=qn('#newev tbody tr[data-vid]');
     var b=document.querySelector('[data-n="askprof"]'); if(b) b.textContent=qn('#askprof ol.issues > li');
-    note.textContent=fsq?'第三、四章的數字已含 fsQCA 版多出的條目':'';
   }
-  function set(which,on){
-    var cls=which==='fsq'?'show-fsq':'show-gone', btn=which==='fsq'?bF:bG;
-    body.classList.toggle(cls,on); btn.setAttribute('aria-pressed',on?'true':'false'); lsSet('ev-'+cls,on?'1':'0'); count();
+  function setGone(on){
+    body.classList.toggle('show-gone',on); bG.setAttribute('aria-pressed',on?'true':'false'); lsSet('ev-show-gone',on?'1':'0'); count();
   }
-  bF.addEventListener('click',function(){set('fsq',!body.classList.contains('show-fsq'));});
-  bG.addEventListener('click',function(){set('gone',!body.classList.contains('show-gone'));});
-  set('fsq',lsGet('ev-show-fsq')==='1'); set('gone',lsGet('ev-show-gone')==='1');
+  bG.addEventListener('click',function(){setGone(!body.classList.contains('show-gone'));});
+  setGone(lsGet('ev-show-gone')==='1');
   // 連到被收起來的條目時，自動打開對應的開關
   function reveal(id){
     var t=null; try{t=document.getElementById(id);}catch(e){} if(!t) return;
-    if(t.closest('#frag-s3f, #frag-s4f')&&!body.classList.contains('show-fsq')) set('fsq',true);
-    if((t.classList.contains('is-gone')||t.closest('.is-gone'))&&!body.classList.contains('show-gone')) set('gone',true);
+    if((t.classList.contains('is-gone')||t.closest('.is-gone'))&&!body.classList.contains('show-gone')) setGone(true);
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) reveal(a.getAttribute('href').slice(1));
