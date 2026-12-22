@@ -9,6 +9,7 @@
 
 
 <title>原文證據對照表</title>
+<meta name="claude:search" content="畢業專題論文（正式論文 V1.3）的引文查證網站。把第一章到第五章每一處有論證功能的引用，逐條對回學術原文的句子、中文翻譯、PDF 頁碼與印刷頁碼，並標明支持強度。另收正式分析結果、組員待查證清單與口試素材。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -746,9 +747,18 @@ dd.drive,span.drive{margin:0;font-size:inherit}
 .finder__in:focus{outline:2px solid var(--accent);outline-offset:1px}
 .finder__n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
 .finder__x{font:inherit;font-size:.8rem;padding:.35rem .6rem;border:1px solid var(--rule);border-radius:3px;background:var(--surface);color:var(--ink-2);cursor:pointer}
-body.searching .legend,body.searching #revlist{display:none}
+body.searching .legend{display:none}
 body.searching .section:not(.is-hit){display:none}
 body.searching .section > *:not(.is-hit):not(.section__head){display:none}
+body.searching .fu:not(.is-hit){display:none}
+body.searching #revlist .fold > *:not(.is-hit):not(summary){display:none}
+body.searching #newev.hide-checked tr.is-checked.is-hit{display:table-row}
+body.searching .finder{flex-wrap:wrap}
+body.searching .finder__n{order:9;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;white-space:normal}
+.finder__k{font:inherit;padding:.2rem .55rem;border:1px solid var(--rule);border-radius:3px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.finder__k:hover{border-color:var(--accent);color:var(--ink)}
+.finder__k:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+body.searching .is-hit{scroll-margin-top:7rem}
 /* ── survey progress ─────────────────────── */
 .survey{margin:1.2rem 0 1.4rem;padding:.8rem 1rem .9rem;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
 .survey__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;margin-bottom:.55rem}
@@ -829,7 +839,7 @@ body:not(.show-gone) .is-gone{display:none}
 
 <div class="wrap">
 
-<!-- ═══════════════ 正式問卷回收進度（數字由 Claude 依 Andrew 回報更新） ═══════════════ -->
+<!-- ═══════════════ 正式問卷回收進度（數字以論文 4.1 為準） ═══════════════ -->
 <section class="survey" id="survey" aria-label="正式問卷回收進度">
   <div class="survey__head">
     <span class="survey__lab">正式問卷回收結果</span>
@@ -850,16 +860,17 @@ body:not(.show-gone) .is-gone{display:none}
     <table class="qi">
       <thead><tr><th>章</th><th>版本</th><th>文獻</th><th>證據</th><th>組員待查證</th><th>Notion</th></tr></thead>
       <tbody>
-      <tr data-pre="s1" data-frags="s1"><td><a href="#s11">第一章 緒論</a></td><td class="status__num">v1.10</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd1816c9c4bd0bfc719b2ee" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s2" data-frags="s21 s22 s23"><td><a href="#s2cap">第二章 文獻探討</a></td><td class="status__num">v1.11</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd18100b929e53c7ab035dc" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s3" data-frags="s3 s3f"><td><a href="#s3">第三章 研究方法</a></td><td class="status__num">v1.7</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd181fc891eddb8d407355f" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s4" data-frags="s4 s4f"><td><a href="#s4">第四章 研究結果</a></td><td class="status__num">v1.4</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd18118b154c55d7db7a999" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
-      <tr data-pre="s5" data-frags="s5"><td><a href="#s5">第五章 結論與建議</a></td><td class="status__num">v1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43695422bcd1810182b7ef8f9ad9b0ea" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s1" data-frags="s1"><td><a href="#s11">第一章 緒論</a></td><td class="status__num">V1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43e95422bcd181ba96d8e03f39651162" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s2" data-frags="s21 s22 s23"><td><a href="#s2cap">第二章 文獻探討</a></td><td class="status__num">V1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43e95422bcd18171ba21c4ed9e00e7b3" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s3" data-frags="s3 s3f"><td><a href="#s3">第三章 研究方法</a></td><td class="status__num">V1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43e95422bcd1814a859ef9e80e00bd9c" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s4" data-frags="s4 s4f"><td><a href="#s4">第四章 研究結果</a></td><td class="status__num">V1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43e95422bcd1817fbab4dc78fa126ba7" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
+      <tr data-pre="s5" data-frags="s5"><td><a href="#s5">第五章 結論與建議</a></td><td class="status__num">V1.3</td><td class="status__num" data-k="src">–</td><td class="status__num" data-k="ent">–</td><td class="status__num status__todo" data-k="todo">–</td><td><a href="https://app.notion.com/p/43e95422bcd1810f972fd5645df1a6ed" target="_blank" rel="noopener noreferrer">開啟 ↗</a></td></tr>
       </tbody>
     </table>
   </div>
   <div class="viewbar">
     <button type="button" class="revbar__hide" id="tg-gone" aria-pressed="false">顯示已刪除的文獻</button>
+    <a href="https://app.notion.com/p/43e95422bcd18150818bccbbf3ef47bd" target="_blank" rel="noopener noreferrer" style="font-size:.88rem">參考文獻（Notion）↗</a>
   </div>
 </section>
 
@@ -886,14 +897,14 @@ body:not(.show-gone) .is-gone{display:none}
     <a href="#s232">2.3.1 調節作用</a>
   </div>
   <div class="toc__row">
-    <a href="#newev" style="border-color:var(--indirect);color:var(--indirect);font-weight:700">◆ 組員待查證（<span data-n="newev">17</span> 條）</a>
-    <a href="#askprof" class="toc-ask">◆ 問老師清單（<span data-n="askprof">10</span> 項）</a>
+    <a href="#newev" style="border-color:var(--indirect);color:var(--indirect);font-weight:700">◆ 組員待查證（<span data-n="newev">27</span> 條）</a>
+    <a href="#askprof" class="toc-ask">◆ 問老師清單（<span data-n="askprof">0</span> 項）</a>
     <a href="#results" style="border-color:var(--direct);color:var(--direct);font-weight:700">◆ 正式分析結果</a>
-    <a href="#revlist" style="border-color:var(--none);color:var(--none);font-weight:700">◆ 第五章素材與長期備忘</a>
+    <a href="#revlist" style="border-color:var(--none);color:var(--none);font-weight:700">◆ 口試素材與長期備忘</a>
   </div>
 </nav>
 
-<div class="finder" role="search"><input class="finder__in" type="search" placeholder="搜尋作者、關鍵字或條目代號（例：Stout、幻覺、s232-K）" aria-label="搜尋條目"><span class="finder__n" role="status"></span><button type="button" class="finder__x" hidden>清除</button></div>
+<div class="finder" role="search"><input class="finder__in" type="search" placeholder="搜尋作者、關鍵字或條目代號（例：Stout、幻覺、s232-L）" aria-label="搜尋全站"><span class="finder__n" role="status"></span><button type="button" class="finder__x" hidden>清除</button></div>
 
 <div class="legend">
   <div class="legend__cell">
@@ -910,11 +921,11 @@ body:not(.show-gone) .is-gone{display:none}
   </div>
   <div class="legend__cell">
     <span class="legend__k">版本基準</span>
-    <span class="legend__v">每節開頭載明所依據的版本。預印本與正式出版版分頁不同者，另列版本對照。第二章條目左欄的版本選單（v1.11、v1.9）可切換論文最新兩版的同一句，以目前引文的版本 v1.11 為基準：底色是該版才有的字，劃線是基準版有、該版沒有的字。</span>
+    <span class="legend__v">每節開頭載明所依據的版本。預印本與正式出版版分頁不同者，另列版本對照。全站依正式論文 V1.3。第二章條目左欄的版本選單（V1.3、v1.11）可切換這一版與前一版的同一句，以 V1.3 為基準，v1.11 是合併成整本論文之前的第二章版號：底色是該版才有的字，劃線是基準版有、該版沒有的字。</span>
   </div>
   <div class="legend__cell">
     <span class="legend__k">查證原則</span>
-    <span class="legend__v">原文一律取自 PDF 文字層逐字複製。找不到即標「無法確認原文位置」，不推測頁碼、不補寫原文。</span>
+    <span class="legend__v">原文取自 PDF 文字層逐字複製，掃描檔則由頁面影像判讀並在該篇註明。找不到即標「無法確認原文位置」，不推測頁碼、不補寫原文。</span>
   </div>
 </div>
 
@@ -922,12 +933,12 @@ body:not(.show-gone) .is-gone{display:none}
 <section class="section" id="newev">
   <div class="section__head">
     <span class="section__num">查證</span>
-    <h2 class="section__title">組員待查證：17 條</h2>
+    <h2 class="section__title">組員待查證：27 條</h2>
     <span class="section__meta">點條目代號跳到該條，再點文獻標頭的「Drive 原文 PDF」翻到下表頁數</span>
   </div>
   <p style="font-size:.9rem;margin:0 0 1rem">PDF 頁＝打開檔案看到的第幾頁；印刷頁＝期刊頁眉上的頁碼。Pierce 等人（1993）是 JSTOR 掃描檔，第 1 頁是 JSTOR 封面，文字層有字黏在一起，Ctrl+F 不一定搜得到，請直接翻到表上的 PDF 頁。</p>
   <div class="vbar">
-    <span class="revbar__count">已查證 <b class="vbar__n">0</b> / <span class="vbar__total">3</span></span>
+    <span class="revbar__count">已查證 <b class="vbar__n">0</b> / <span class="vbar__total">27</span></span>
     <button type="button" class="revbar__hide vbar__hide" aria-pressed="false">隱藏已查證</button>
     <span class="revbar__status vbar__status" role="status"></span>
   </div>
@@ -935,13 +946,18 @@ body:not(.show-gone) .is-gone{display:none}
     <table class="qi">
       <thead><tr><th>條目</th><th>論文位置</th><th>論文句子</th><th>文獻</th><th>原文在哪</th><th class="vchk__th">已查</th></tr></thead>
       <tbody>
+        <tr data-vid="s212-C"><td class="loc"><a href="#s212-C">s212-C</a></td><td>2.1.2</td><td>知覺取向下的當責，內涵包含預期受到評估、須提出說明，以及評估伴隨獎懲</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.205–208（PDF p.2–5），新增的兩段在 p.206（PDF p.3）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s212-C 已查證"></td></tr>
+        <tr data-vid="s212-D"><td class="loc"><a href="#s212-D">s212-D</a></td><td>2.1.2</td><td>當責定義：決策與行為可能須向他人說明、受到評估，並承擔相應後果</td><td>Lerner 與 Tetlock (1999)、Hall 等人 (2017)</td><td class="loc">L&amp;T 印刷 p.255（PDF p.1）；Hall 印刷 p.206（PDF p.3）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s212-D 已查證"></td></tr>
         <tr data-vid="s214-AG"><td class="loc"><a href="#s214-AG">s214-AG</a></td><td>2.1.3</td><td>個體會以系統的輸出取代警覺性的監控與決策，即自動化偏誤</td><td>Skitka 等人 (1999)</td><td class="loc">印刷 p.992（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s214-AG 已查證"></td></tr>
-        <tr data-vid="s3-W"><td class="loc"><a href="#s3-W">s3-W</a></td><td>3.2</td><td>團隊層次的現象若取決於各成員所擁有的知識，即可在個體層次衡量</td><td>Lewis (2003)</td><td class="loc">印刷 pp.590–591（PDF pp.4–5）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s3-W 已查證"></td></tr>
-        <tr data-vid="s4-W"><td class="loc"><a href="#s4-W">s4-W</a></td><td>4.3</td><td>為檢視負向調節是否源自量尺上限或HOI之曲線關係，加入HOI之二次項</td><td>Ganzach (1997)</td><td class="loc">印刷 p.235（PDF p.1）摘要 (a)、(c)</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s4-W 已查證"></td></tr>
+        <tr data-vid="s221-AI"><td class="loc"><a href="#s221-AI">s221-AI</a></td><td>2.2</td><td>實際生產力與潛在生產力之間的落差可歸因於有缺陷的社會歷程</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.372（PDF p.2）前言第二段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AI 已查證"></td></tr>
+        <tr data-vid="s221-AJ"><td class="loc"><a href="#s221-AJ">s221-AJ</a></td><td>2.2</td><td>歷程損失可能來自協調不足，或者動機下降</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.378（PDF p.8）Study II 第一段；印刷 p.372（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AJ 已查證"></td></tr>
+        <tr data-vid="s232-O"><td class="loc"><a href="#s232-O">s232-O</a></td><td>2.3.1</td><td>引述搭便車效應的定義</td><td>Mulvey 與 Klein (1998)</td><td class="loc">印刷 p.63（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s232-O 已查證"></td></tr>
+        <tr data-vid="s3-X"><td class="loc"><a href="#s3-X">s3-X</a></td><td>3.5</td><td>馬氏距離剔除 p &lt; 0.001 的極端值</td><td>Tabachnick 與 Fidell (2013)</td><td class="loc">印刷 p.74、p.99（PDF p.109、p.134）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s3-X 已查證"></td></tr>
+        <tr data-vid="s3-Y"><td class="loc"><a href="#s3-Y">s3-Y</a></td><td>3.5</td><td>屬探索性研究，故採 PLS-SEM</td><td>Hair 等人 (2022)</td><td class="loc">印刷 p.32、p.3（PDF p.54、p.25）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s3-Y 已查證"></td></tr>
         <tr data-vid="s5-A"><td class="loc"><a href="#s5-A">s5-A</a></td><td>5.1.1</td><td>近期以GAI為對象的行為實驗，依賴GAI者較少查證</td><td>Si 等人 (2024)</td><td class="loc">印刷 p.1464（PDF p.6）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-A 已查證"></td></tr>
         <tr data-vid="s5-B"><td class="loc"><a href="#s5-B">s5-B</a></td><td>5.1.1</td><td>近期以GAI為對象的行為實驗，依賴GAI者較少查證</td><td>Spatharioti 等人 (2025)</td><td class="loc">PDF p.10；另見 p.7、p.1 摘要</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-B 已查證"></td></tr>
         <tr data-vid="s5-C"><td class="loc"><a href="#s5-C">s5-C</a></td><td>5.1.1</td><td>演算法懈怠之實驗比較並未達統計顯著</td><td>Inuwa-Dutse 等人 (2023)</td><td class="loc">PDF p.8（Fig. 7 附近）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-C 已查證"></td></tr>
-        <tr data-vid="s5-D"><td class="loc"><a href="#s5-D">s5-D</a></td><td>5.1.2、5.4</td><td>過程當責也未必總是優於結果當責</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.210（PDF p.7）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-D 已查證"></td></tr>
+        <tr data-vid="s5-D"><td class="loc"><a href="#s5-D">s5-D</a></td><td>5.1.2、5.4</td><td>本研究未區分過程當責與結果當責，兩者之效果未必相同</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.210（PDF p.7）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-D 已查證"></td></tr>
         <tr data-vid="s5-E"><td class="loc"><a href="#s5-E">s5-E</a></td><td>5.1.3</td><td>概念性論文，討論高風險AI系統中指定監督者之情境</td><td>Sterz 等人 (2024)</td><td class="loc">印刷 p.2495、p.2497、pp.2502–2503（PDF p.1、p.3、pp.8–9）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-E 已查證"></td></tr>
         <tr data-vid="s5-H"><td class="loc"><a href="#s5-H">s5-H</a></td><td>5.1.4</td><td>是否接受AI建議有關的是使用者對自己的信心</td><td>Chong 等人 (2022)</td><td class="loc">p.1 摘要、p.6（PDF 頁＝印刷頁）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-H 已查證"></td></tr>
         <tr data-vid="s5-I"><td class="loc"><a href="#s5-I">s5-I</a></td><td>5.4</td><td>共同方法變異只會壓低交互作用而不會製造交互作用；兩項假設與社會期許的例外</td><td>Siemsen 等人 (2010)</td><td class="loc">印刷 p.469、p.459、p.472（PDF p.15、p.5、p.18）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-I 已查證"></td></tr>
@@ -950,8 +966,13 @@ body:not(.show-gone) .is-gone{display:none}
         <tr data-vid="s5-L"><td class="loc"><a href="#s5-L">s5-L</a></td><td>5.1.3</td><td>社會臨場感可預測成員相互依賴之意願</td><td>Siemon 等人 (2026)</td><td class="loc">印刷 p.534（PDF p.20）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-L 已查證"></td></tr>
         <tr data-vid="s5-M"><td class="loc"><a href="#s5-M">s5-M</a></td><td>5.1.4</td><td>自我評價較高者，其行為較不受工作角色條件影響</td><td>Pierce 等人 (1993)</td><td class="loc">印刷 p.271（PDF p.2）摘要；印刷 p.283（PDF p.14）討論第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-M 已查證"></td></tr>
         <tr data-vid="s5-N"><td class="loc"><a href="#s5-N">s5-N</a></td><td>5.1.4</td><td>一般自我效能也會減弱認知需求對認知努力之正向效果</td><td>Pillai 等人 (2011)</td><td class="loc">印刷 p.127（PDF p.1）摘要；印刷 p.133（PDF p.7）Discussion 第一段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-N 已查證"></td></tr>
-        <tr data-vid="s221-AI"><td class="loc"><a href="#s221-AI">s221-AI</a></td><td>2.2</td><td>實際生產力與潛在生產力之間的落差可歸因於有缺陷的社會歷程</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.372（PDF p.2）前言第二段</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AI 已查證"></td></tr>
-        <tr data-vid="s221-AJ"><td class="loc"><a href="#s221-AJ">s221-AJ</a></td><td>2.2</td><td>歷程損失可能來自協調不足，或者動機下降</td><td>Ingham 等人 (1974)</td><td class="loc">印刷 p.378（PDF p.8）Study II 第一段；印刷 p.372（PDF p.2）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s221-AJ 已查證"></td></tr>
+        <tr data-vid="s5-O"><td class="loc"><a href="#s5-O">s5-O</a></td><td>5.1</td><td>有使用GAI的作業中，以執行程式測試查證的比例由59.5%降為20.5%</td><td>Nizamani 等人 (2026)</td><td class="loc">PDF p.2、p.6</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-O 已查證"></td></tr>
+        <tr data-vid="s5-P"><td class="loc"><a href="#s5-P">s5-P</a></td><td>5.1.1</td><td>習慣是ChatGPT使用意圖最強的預測變項</td><td>Strzelecki (2024)</td><td class="loc">印刷 p.5148、p.5149（PDF p.7、p.8）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-P 已查證"></td></tr>
+        <tr data-vid="s5-Q"><td class="loc"><a href="#s5-Q">s5-Q</a></td><td>5.1.2</td><td>若已知交代對象的立場，則傾向直接迎合</td><td>Tetlock (1985a)</td><td class="loc">印刷 p.310、p.314、p.315（PDF p.14、p.18、p.19）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-Q 已查證"></td></tr>
+        <tr data-vid="s5-R"><td class="loc"><a href="#s5-R">s5-R</a></td><td>5.4</td><td>責任與當責的關係有兩種看法</td><td>Hall 等人 (2017)</td><td class="loc">印刷 p.206（PDF p.3）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-R 已查證"></td></tr>
+        <tr data-vid="s5-S"><td class="loc"><a href="#s5-S">s5-S</a></td><td>5.4</td><td>知識自我效能感評估的是能力</td><td>Elshan 等人 (2025)</td><td class="loc">HICSS p.123（PDF p.3）</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-S 已查證"></td></tr>
+        <tr data-vid="s5-T"><td class="loc"><a href="#s5-T">s5-T</a></td><td>5.3.2</td><td>被動依賴AI會降低自我效能與工作意義感，主動協作能減緩</td><td>Lee 等人 (2026)</td><td class="loc">PDF p.1、p.3、p.6</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-T 已查證"></td></tr>
+        <tr data-vid="s5-U"><td class="loc"><a href="#s5-U">s5-U</a></td><td>5.4</td><td>自我相關認知可能隨AI使用方式而改變</td><td>Lee 等人 (2026)</td><td class="loc">PDF p.3</td><td class="vchk"><input type="checkbox" class="vchk__box" aria-label="s5-U 已查證"></td></tr>
       </tbody>
     </table>
   </div>
@@ -1014,7 +1035,7 @@ body:not(.show-gone) .is-gone{display:none}
   <p style="font-size:.88rem;color:var(--ink-2)">以不含交互作用項的主效果模型（HRS → IEC、TII 改畫成一般路徑）重跑：saturated SRMR .070、d_ULS 1.477、d_G .615 完全相同；estimated SRMR .105、d_ULS 3.295、d_G .739，與上表只差小數第三位。不論是否含交互作用項，SRMR 都是 .070。</p>
 
   <p class="subhead">五、假說檢定</p>
-  <p style="font-size:.88rem;color:var(--ink-2)">β、p、f² 見總覽。交互作用項的 f² 以 .005／.01／.025 為小／中／大（Kenny，2018，轉引自 Hair 等人，2022），H4a、H4b 都達大效果量。HRS 為調節變數，模型中 HRS → IEC、TII 的路徑是估計交互作用所需，不另作解釋。</p>
+  <p style="font-size:.88rem;color:var(--ink-2)">β、p、f² 見總覽。f² 一律以 .02／.15／.35 為小／中／大（Cohen，1992），所以當責 → HOI 屬大效果，HOI → IEC 屬中等，其餘包含 H4a、H4b 都是小效果。HRS 為調節變數，模型中 HRS → IEC、TII 的路徑是估計交互作用所需，不另作解釋。</p>
 
   <p class="subhead">六、調節效果：簡單斜率</p>
   <div class="qi-wrap"><table class="qi">
@@ -1039,12 +1060,13 @@ body:not(.show-gone) .is-gone{display:none}
       <li><b>為什麼會這樣：</b>覺得自己很重要的人本來就投入，查證只是其中一件事，多查少查差別不大；他們也比較相信自己的判斷，查證時不一定會找組員。覺得自己較不重要的人，查證 AI 是一件非自己不可的事，所以愈願意查證就愈投入，也愈需要找組員確認。</li>
       <li><b>打個比方：</b>像補習對成績的幫助，對本來就很會讀書的人幫助小，對還沒跟上的人幫助大。這裡的「補習」是查證 AI，「本來就很會讀書」是覺得自己很重要。</li>
     </ul>
-    <p><b>容易講錯的三件事：</b>①「負向調節」不是說覺得自己重要的人比較不努力，他們的投入平均反而較高，只是查證帶來的差別比較小。②「低」是相對的：HRS 低的那一群平均約 4.68 分（滿分 7），仍在中間以上，不是覺得自己會被取代。③問卷是同一時間填的，只能說兩者有關聯，不能說查證造成投入。另外，團隊互動這張圖的差異在保留 13 份極端值時不顯著（見第七點），講的時候語氣要保守。</p>
+    <p><b>容易講錯的三件事：</b>①「負向調節」不是說覺得自己重要的人比較不努力，他們的投入平均反而較高，只是查證帶來的差別比較小。②「低」是相對的：HRS 低的那一群平均約 4.68 分（滿分 7），仍在中間以上，不是覺得自己會被取代。③問卷是同一時間填的，只能說兩者有關聯，不能說查證造成投入。另外，團隊互動這張圖的差異在保留 13 份極端值時不顯著（見下方「穩健性檢查」），講的時候語氣要保守。</p>
   </div>
 
   <p style="font-size:.88rem;color:var(--ink-2)"><b>可能的解釋：</b>Kerr 與 Bruun（1983）指出，個體愈認為自己的努力對團體成功並非必要，動機便愈低（p. 79）。認為自己在 AI 面前可被取代的成員（HRS 低）正處於這種處境，監督 AI 的意圖讓他們有不可省略的工作，因此 HOI 與投入、互動的關聯最強；認為自己不可取代的成員（HRS 高），投入不必靠監督 AI 來維持。研究限制：HRS 高的人 HOI 多集中在高分（平均 6.68，SD .59），斜率可能因此偏小。</p>
 
-  <p class="subhead">七、補充：穩健性檢查</p>
+  <details class="fold" id="res-robust">
+  <summary class="subhead fold__sum"><span>穩健性檢查<span class="chip chip--gone">已於論文 V1.3 刪除</span></span><span class="fold__btn" aria-hidden="true"></span></summary>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>路徑</th><th>正式模型（n = 207）</th><th>加入當責 → IEC、TII（n = 207）</th><th>保留 13 份極端值（n = 220）</th></tr></thead>
     <tbody>
@@ -1058,7 +1080,7 @@ body:not(.show-gone) .is-gone{display:none}
       <tr><td>當責 → TII</td><td>－</td><td><b>.191</b>（p = .025）</td><td>－</td></tr>
     </tbody>
   </table></div>
-  <p style="font-size:.88rem;color:var(--ink-2)">SmartPLS，percentile bootstrap 10,000 次、雙尾。H2、H3a 在兩項檢查下都顯著。加入當責的直接路徑後，HOI → TII 不顯著（95% CI [−.040, .389]）。保留 13 份馬氏距離極端值後，HRS×HOI → TII 不顯著，HRS×HOI → IEC 的 95% CI 為 [−.150, .004]，包含 0，論文依 percentile CI 視為不顯著；IEC 的 α 降為 .671。另加入 HOI 二次項時，HOI² → IEC（.111，p = .082）與 TII（.080，p = .332）不顯著，交互作用仍為負（IEC −.228，p = .001；TII −.278，p = .002）。三項見論文 4.3；論文不列條件間接效果。</p>
+  <p style="font-size:.88rem;color:var(--ink-2)">SmartPLS，percentile bootstrap 10,000 次、雙尾。H2、H3a 在兩項檢查下都顯著。加入當責的直接路徑後，HOI → TII 不顯著（95% CI [−.040, .389]）。保留 13 份馬氏距離極端值後，HRS×HOI → TII 不顯著，HRS×HOI → IEC 的 95% CI 為 [−.150, .004]，包含 0，論文依 percentile CI 視為不顯著；IEC 的 α 降為 .671。另加入 HOI 二次項時，HOI² → IEC（.111，p = .082）與 TII（.080，p = .332）不顯著，交互作用仍為負（IEC −.228，p = .001；TII −.278，p = .002）。論文不列這三項檢查。</p>
   <div class="prov" id="res-robust-plain">
     <span class="prov__lab">白話說明</span>
     <p>穩健性檢查在回答一個問題：「換一種合理的做法重算，結論還一樣嗎？」一樣，表示結論站得穩；不一樣，表示這條結論要講得保守。</p>
@@ -1082,9 +1104,12 @@ body:not(.show-gone) .is-gone{display:none}
     <p><b>沒有做的：</b>HRS 的二次項、控制變項（論文不設控制變項）。科系的分組比較做過但不採用（見下方多群組分析）。</p>
   </div>
 
-  <p class="subhead">八、fsQCA</p>
+  </details>
+
+  <details class="fold" id="res-fsqca">
+  <summary class="subhead fold__sum"><span>fsQCA<span class="chip chip--gone">已於論文 V1.3 刪除</span></span><span class="fold__btn" aria-hidden="true"></span></summary>
   <p style="font-size:.88rem;color:var(--ink-2)">6／4／2 直接法校準，校準後前因條件加 0.001（Fiss，2011），207 人都進入真值表；頻次門檻 3（保留下來的組合最少 4 人，共 200 人）；原始一致性 ≥ .80、PRI ≥ .90。四種組合的原始一致性都在 .94 以上，只有「AD 高、當責高、HOI 低、HRS 高」（n = 4）的 PRI 偏低（IEC .866、TII .803），判為 0。中間解設當責、HOI、HRS 為 present，AD 不設方向。</p>
-  <p style="font-size:.88rem;color:var(--ink-2)"><b>表4-8　IEC 的組態</b></p>
+  <p style="font-size:.88rem;color:var(--ink-2)"><b>IEC 的組態</b></p>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>組態</th><th>AD</th><th>當責</th><th>HOI</th><th>HRS</th><th>原始覆蓋率</th><th>唯一覆蓋率</th><th>一致性</th></tr></thead>
     <tbody>
@@ -1093,7 +1118,7 @@ body:not(.show-gone) .is-gone{display:none}
       <tr><td><b>整體解</b></td><td></td><td></td><td></td><td></td><td><b>.922</b></td><td></td><td><b>.949</b></td></tr>
     </tbody>
   </table></div>
-  <p style="font-size:.88rem;color:var(--ink-2)"><b>表4-9　TII 的組態</b></p>
+  <p style="font-size:.88rem;color:var(--ink-2)"><b>TII 的組態</b></p>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>組態</th><th>AD</th><th>當責</th><th>HOI</th><th>HRS</th><th>原始覆蓋率</th><th>唯一覆蓋率</th><th>一致性</th></tr></thead>
     <tbody>
@@ -1104,7 +1129,7 @@ body:not(.show-gone) .is-gone{display:none}
   </table></div>
   <p style="font-size:.88rem;color:var(--ink-2)">● 核心條件（簡約解只剩 HOI），• 邊緣條件，空白為不影響；整體解列的覆蓋率與一致性填在「原始覆蓋率」與「一致性」欄。必要條件：當責、HOI、HRS 的一致性對 IEC 為 .960、.970、.945，對 TII 為 .965、.968、.941，都高於 .90；AD 為 .725、.743。</p>
   <details class="fold" id="res-fsqca-read">
-  <summary class="subhead fold__sum">怎麼讀表4-8、4-9：大點、小點與 AD／HRS 的份量</summary>
+  <summary class="subhead fold__sum"><span>怎麼讀這兩張組態表：大點、小點與 AD／HRS 的份量</span><span class="fold__btn" aria-hidden="true"></span></summary>
   <p style="font-size:.88rem;color:var(--ink-2)"><b>符號。</b>●（大點）＝核心條件，同時出現在簡約解與中間解，證據最強；簡約解只剩 HOI 一個條件（一致性 IEC .923、TII .881）。•（小點）＝邊緣條件，只出現在中間解，是搭配 HOI 才出現的補充條件。<b>空白＝高低都可以</b>，不是「沒有」：C1 沒有說 HRS 低，C2 也沒有說 AD 低。</p>
   <p style="font-size:.88rem;color:var(--ink-2)"><b>欄位。</b>原始覆蓋率＝高結果者中，有多少能被這個組態解釋；唯一覆蓋率＝只有這個組態解釋得到的部分；一致性＝符合這個組態的人，有多大比例真的是高結果（≥ .80 才可靠）。</p>
   <p style="font-size:.88rem;color:var(--ink-2)"><b>兩個組態。</b>C1＝會查證（HOI）＋覺得要負責（當責）＋覺得作業適合交給 GAI（AD）；C2＝會查證＋覺得要負責＋覺得自己不可取代（HRS）。合起來的意思是：<b>HOI 高＋當責高，再加上 AD 高或 HRS 高至少一個</b>。</p>
@@ -1140,10 +1165,11 @@ body:not(.show-gone) .is-gone{display:none}
   <p style="font-size:.88rem;color:var(--ink-2)"><b>結論。</b>HRS 和 HOI、IEC 都有中度以上關聯、是必要條件、獨自多解釋 49 人；AD 和 HOI、IEC、TII 都幾乎無關、不是必要條件、只多解釋 7 人。C1 的 AD 比較像「少數 HRS 偏低的人也能達成高結果」的補充路徑，不是有影響力的條件。</p>
   <div class="note note--warn"><span class="note__lab">限制</span>① 7 人太少，兩群的平均只能描述，不能檢定差異。② 結果變項普遍偏高（約九成屬於高），每種組合的原始一致性都在 .94 以上，這張表只能說「哪些條件常和高結果一起出現」，不能說 AD 造成高結果。③ HRS 約 95% 的人屬於高（197／207），必要一致性高有一部分是因為條件本身普遍偏高。④ 相關係數是以 207 人的題目平均計算的皮爾森相關，不是 SmartPLS 的潛在變項相關；寫進論文時改用 SmartPLS 報表的數字。⑤ 相關不是因果；HRS 在模型中是調節變項，不解讀它的主效果。</div>
   </details>
+  </details>
 
 
   <details class="fold" id="res-types">
-  <summary class="subhead fold__sum">刪除問卷的判斷依據：「低」「很低」與三種類型</summary>
+  <summary class="subhead fold__sum"><span>刪除問卷的判斷依據：「低」「很低」與三種類型</span><span class="fold__btn" aria-hidden="true"></span></summary>
   <p style="font-size:.88rem;color:var(--ink-2)">構面分數為該構面題目平均（1–7 分）。以同意知情同意的 240 份計算平均數與標準差：低於平均數 1 個標準差為「低」（z ≤ −1），低於 2 個標準差為「很低」（z ≤ −2）。</p>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>構面</th><th>平均數</th><th>標準差</th><th>「低」：低於</th><th>「很低」：低於</th></tr></thead>
@@ -1168,7 +1194,7 @@ body:not(.show-gone) .is-gone{display:none}
   </details>
 
   <details class="fold" id="res-mga">
-  <summary class="subhead fold__sum">多群組分析：商管 vs 非商管（不採用，檢定力不足）</summary>
+  <summary class="subhead fold__sum"><span>多群組分析：商管 vs 非商管（不採用，檢定力不足）</span><span class="fold__btn" aria-hidden="true"></span></summary>
   <p style="font-size:.88rem;color:var(--ink-2)">商管 139 人、非商管 73 人（資訊、資管與其他科系）。MICOM 的 permutation 5,000 次（Henseler 等人，2016）；PLS-MGA 的 bootstrap 10,000 次，雙尾。<b>粗體</b>＝p &lt; .05。</p>
   <div class="qi-wrap"><table class="qi">
     <thead><tr><th>MICOM</th><th>步驟二：組成不變性<br>c（p）</th><th>步驟三a：平均數差異<br>（p）</th><th>步驟三b：變異數差異<br>（p）</th></tr></thead>
@@ -1206,31 +1232,16 @@ body:not(.show-gone) .is-gone{display:none}
     <h2 class="section__title">問老師清單</h2>
     <span class="section__meta">下次開會要請老師決定的事</span>
   </div>
-  <ol class="issues">
-    <li>
-      <div>
-        <h4>第五章要不要呼應 4.3 的穩健性檢查？</h4>
-        <p>4.3 的兩項檢查顯示：加入當責對 IEC、TII 的直接路徑後，HOI 對 TII 的路徑不再顯著（H3b）；保留 13 份馬氏距離極端值（n = 220）時，兩個交互作用都變弱（H4a、H4b）。老師給的第五章討論底稿把這三條直接寫成獲得支持，沒有提到這兩項檢查。</p>
-        <p><strong>請老師決定：</strong>第五章的討論與研究限制要不要各加一句呼應 4.3，寫到多保守？</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h4>第五章的因果語氣與實務建議可以寫到哪裡？</h4>
-        <p>本研究是橫斷面的自陳式問卷。底稿的白話版有「查證帶來的投入增加」「要求查證並說明過程之後，投入明顯提高」「增加幅度是兩倍」等寫法。交互作用項顯著，表示斜率確實隨 HRS 改變；但「兩倍」是拿 HRS 高低各一個標準差的兩個點相比，換別的點倍數就不同。</p>
-        <p><strong>請老師決定：</strong>實務建議要寫到多具體？「兩倍」這類比較可不可以寫？</p>
-      </div>
-    </li>
-  </ol>
+  <p>目前沒有待決定的事。</p>
 </section>
 
 
-<!-- ═══════════════ 第五章素材與長期備忘 ═══════════════ -->
+<!-- ═══════════════ 口試素材與長期備忘 ═══════════════ -->
 <section class="section" id="revlist">
   <div class="section__head">
     <span class="section__num">備忘</span>
-    <h2 class="section__title">第五章素材與長期備忘</h2>
-    <span class="section__meta">不寫進論文正文，留作第五章或口試素材</span>
+    <h2 class="section__title">口試素材與長期備忘</h2>
+    <span class="section__meta">不寫進論文正文，口試被問到時可用</span>
   </div>
 
   <div class="revbar" hidden>
@@ -1240,45 +1251,33 @@ body:not(.show-gone) .is-gone{display:none}
   </div>
 
   <details class="fold" id="gap21">
-    <summary class="subhead fold__sum"><span class="fold__t">第二章 2.1–2.2（H1–H3）—— 第五章研究限制素材</span><span class="fold__btn" aria-hidden="true"></span></summary>
-  <p>以下文獻不加入論文正文，留作第五章研究限制與討論的素材。標「摘要」者引用前須取得全文。</p>
+    <summary class="subhead fold__sum"><span class="fold__t">H1 到 H3 的補充文獻</span><span class="fold__btn" aria-hidden="true"></span></summary>
+  <p>以下是論文沒有寫進去的補充。標「摘要」者引用前須取得全文。</p>
   <ol class="issues">
-    <li><div><h4>① H1：沒有研究直接檢驗「認為任務適合交給 AI → 查證意願降低」</h4><p>現有最接近的是兩篇以生成式 AI 為對象的行為實驗，結果都是「依賴 AI → 較少查證」，但兩篇測的都是依賴，不是任務可委派性，受試者也不是學生：<br>· <strong>Si等人（2024）</strong>，NAACL，pp. 1459–1474，https://doi.org/10.18653/v1/2024.naacl-long.81。80 名受試者以 ChatGPT 解釋查核事實；解釋錯誤時 <em class="q">users tend to over-trust the explanations and only achieve an accuracy of (0.35±0.22)</em>，低於無 AI 的 0.49，且 <em class="q">users spend similar time on claims with correct and wrong explanations</em>（arXiv 版全文已核對）。<br>· <strong>Spatharioti等人（2025）</strong>，CHI，https://doi.org/10.1145/3706598.3714082。使用 LLM 搜尋者 <em class="q">the majority of people (60%) making just a single query before reaching a decision</em>（CHI 正式版已核對，見 <a href="#s5-B">s5-B</a>）。<br>Vasconcelos等人（2023）仍是機制的主要依據。若引用上面兩篇，寫成「依賴GAI者較少查證其產出」，不要寫成直接支持 H1。<br><strong>已評估不採用：</strong>Vu等人（2026）、Ashraf等人（2026）、Giger等人（2024）。</p></div></li>
-    <li><div><h4>② H2：AI／自動化情境正反證據</h4><p>正面：Skitka 等人（2000）當責條件下更可能查證、遺漏與誤用錯誤較少（見 <a class="xref" href="#s214-AB">2.1.3 · AB 條</a>）。反面：Kupfer 等人（2023）當責操弄未顯著提升查證行為（見 <a class="xref" href="#s214-AC">2.1.3 · AC 條</a>），與 <a class="xref" href="#s214-Q">Stout</a> 之反面證據方向一致。<strong>反面證據若與本研究實際結果之方向有出入，須在第五章討論中處理。</strong></p></div></li>
-    <li><div><h4>③ HOI 定義：有一篇直接相符的預印本</h4><p>· <strong>Du（2026）</strong>，arXiv:2605.16642（預印本）。432 名用過生成式 AI 學習的大學生；定義 verification intention 為 <em class="q">an individual's willingness or planned tendency to check the accuracy, credibility, and reliability of information before accepting or using it</em>（p. 2，轉引 Qu &amp; Lu, 2025）；三題量表 <em class="q">I intend to verify the accuracy of AIGC before using it for learning tasks</em>／<em class="q">I am willing to check whether AIGC is reliable before accepting its content</em>／<em class="q">I plan to compare AIGC with other reliable sources before using it</em>（p. 6），α = .84（p. 8）。與本研究 HOI 最接近，但是預印本，正式引用前宜確認是否已出版。<br>· <strong>Liao &amp; Sundar（2026）</strong>，JCMC，開放取用：把查證定義為行為（受試者以其他來源佐證），意圖題目只在補充資料，未取得。<br>· Ni &amp; Huang（2025）題名即為「查證 AI 資訊的意圖」，全文付費，未讀。</p></div></li>
-    <li><div><h4>④ 2.1.2：過程當責未必總是優於結果當責（Hall 等人，2017）</h4><p>論文 2.1.2 未採用此句。原文（PDF p.7 ／ 印刷 p.210，承接 p.209 的 Accountability focus 段）：<em class="q">However, at least two studies have called into question the notion that process accountability is always preferable to outcome accountability. In a study involving a two-stage complex decision-making task, Davis, Mero, and Goodman (2007) found …</em><br>中譯：「然而，至少有兩項研究質疑『過程當責總是優於結果當責』這個看法。」第五章討論 H2 或當責界定於過程的限制時可引用。</p></div></li>
-    <li><div><h4>⑤ 2.1.3：演算法懈怠為概念性主張（Inuwa-Dutse 等人，2023）</h4><p>可寫進第五章的限制：演算法懈怠仍屬概念性主張，該文的實驗比較未達顯著。原文（PDF p.8，Fig. 7 附近）：<em class="q">Although we did not observe any statistical significance, closer observation reveals participants under the loafing variant perform poorly compared to the non-loafing counterpart.</em><br>中譯：「雖然未觀察到統計顯著性，但進一步觀察可見懈怠組的表現較非懈怠組差。」第五章討論 H1 的理論依據時可引用；原文條目見 <a class="xref" href="#s2cap-P">2.1 · P 條</a>。</p></div></li>
-    <li><div><h4>⑥ 2.2.2：H3b 為探索性假說的依據（反方向理由與 Sterz 等人，2024 的兩項限制）</h4><p>論文 2.2.2 寫「由於人類監督傾向與團隊互動強度之間的關係尚無直接的實證研究，故H3b屬探索性假說」。<br><strong>反方向理由（本研究的推論，非文獻）：</strong>監督傾向較高的個體，可能因需要確認彼此產出的一致性而增加與成員的互動，也可能直接向GAI或其他資料來源查證，而不需經由成員；與 2.3.1 H4b「獨自完成查證而減少求助」為同一邏輯。<br><strong>限制一：Sterz 等人（2024）為跨領域的概念性論文。</strong>原文（PDF p.1 ／ ACM 2495）：<em class="q">This paper investigates effective human oversight by synthesizing insights from psychological, legal, philosophical, and technical domains.</em>（PDF p.3 ／ ACM 2497）：<em class="q">the original result of collective insights of an interdisciplinary team of researchers from psychology, law, philosophy, and computer science</em>。全文沒有 Method、Participants、Results 章節；<code>Participants</code>、<code>we conducted</code>、<code>sample</code>、<code>empirical study</code> 全文皆 0 次。<br><strong>限制二：其監督情境為高風險 AI 系統的指定監督者。</strong>原文（PDF p.3 ／ ACM 2497）：<em class="q">We understand human oversight to be the supervision of a system by at least one natural person, typically with the authority to influence its operations or effects.</em>（PDF p.8–9 ／ ACM 2502–2503，§5）：<em class="q">Article 14(1) of the proposal, what the AI Act defines as high-risk AI systems shall be designed and developed in such a way that they can be effectively overseen during their use</em>；<code>high-risk</code> 全文 17 次。<br>中譯：「我們將人類監督理解為至少一位自然人對系統的監督，通常具有影響其運作或效果的權限。」第五章討論 H3b 結果時可引用；Drive 原文見 <a class="xref xref--lit" href="#s224-lit-sterz">2.2.2 · Sterz</a>。</p></div></li>
-    <li><div><h4>⑦ 2.1.3：H2 的實務旁證 —— 須向他人說明時，開發者逐行檢視（Dhanorkar 等人，2026）</h4><p>論文 v1.3 曾在 2.2.4 引用同一段的「原型 → 降低檢視」（v1.4 已刪除）；本句為其對照面，論文未引用，留作第五章或口試素材。原文（PDF p.10 ／ 印刷 p.6447，§4.1.4 Post hoc review）：需整合新功能進既有程式碼時，事後審查 <em class="q">even more crucial, at times "more stringently than if it was a person [who wrote the code]" (P02)</em>；P17：<em class="q">I read every single line. I approve every single line. [...] For serious software engineering, especially where you're part of a broader system, it's extremely problematic if you have code where you're not exactly sure what every single line does. You show up in a meeting, there are people who need to make integration decisions that rely on you knowing exactly how this code works.</em><br>中譯：「我每一行都讀、每一行都核准。……尤其當你是更大系統的一部分時，如果你不確定每一行程式在做什麼，問題就很大。你去開會時，有人要依賴你清楚知道這段程式怎麼運作來做整合決策。」<br>用法：預期須向他人說明（開會時要能解釋）→ 更嚴格檢視 AI 產出，方向與 H2 一致。限制：受訪者為職場開發者、屬質性訪談，<strong>該段落沒有使用 accountability 一詞</strong>，連到當責是本研究的解讀。原文條目見 <a class="xref" href="#s214-AA">2.1.3 · AA 條</a>。</p></div></li>
+    <li><div><h4>① H1：沒有研究直接檢驗「認為任務適合交給 AI → 查證意願降低」</h4><p>現有最接近的是兩篇以生成式 AI 為對象的行為實驗，結果都是「依賴 AI → 較少查證」，但兩篇測的都是依賴，不是任務可委派性，受試者也不是學生：<br>· <strong>Si等人（2024）</strong>，NAACL，pp. 1459–1474，https://doi.org/10.18653/v1/2024.naacl-long.81。80 名受試者以 ChatGPT 解釋查核事實；解釋錯誤時 <em class="q">users tend to over-trust the explanations and only achieve an accuracy of (0.35±0.22)</em>，低於無 AI 的 0.49，且 <em class="q">users spend similar time on claims with correct and wrong explanations</em>。<br>· <strong>Spatharioti等人（2025）</strong>，CHI，https://doi.org/10.1145/3706598.3714082。使用 LLM 搜尋者 <em class="q">the majority of people (60%) making just a single query before reaching a decision</em>（CHI 正式版已核對，見 <a href="#s5-B">s5-B</a>）。<br>Vasconcelos等人（2023）仍是機制的主要依據。論文 5.1.1 引用這兩篇，寫成「依賴GAI者較少查證」，沒有寫成支持 H1，見 <a class="xref" href="#s5-A">A 條</a>、<a class="xref" href="#s5-B">B 條</a>。<br><strong>已評估不採用：</strong>Vu等人（2026）、Ashraf等人（2026）、Giger等人（2024）。</p></div></li>
+    <li><div><h4>② H2：AI／自動化情境正反證據</h4><p>正面：Skitka 等人（2000）當責條件下更可能查證、遺漏與誤用錯誤較少（見 <a class="xref" href="#s214-AB">2.1.3 · AB 條</a>）。反面：Kupfer 等人（2023）當責操弄未顯著提升查證行為（見 <a class="xref" href="#s214-AC">2.1.3 · AC 條</a>），與 <a class="xref" href="#s214-Q">Stout</a> 之反面證據方向一致。論文 5.1.2 已說明 Stout、Kupfer 兩篇與本研究結果的差別。</p></div></li>
+    <li><div><h4>③ HOI 定義：有一篇直接相符的預印本</h4><p>· <strong>Du（2026）</strong>，arXiv:2605.16642（預印本，<a href="https://drive.google.com/file/d/1cc1OoPhDsEUOEnJuStSNXR4EpMHNO0IN/view" target="_blank" rel="noopener noreferrer">Drive 原文 PDF ↗</a>）。432 名用過生成式 AI 學習的大學生；定義 verification intention 為 <em class="q">an individual's willingness or planned tendency to check the accuracy, credibility, and reliability of information before accepting or using it</em>（p. 2，轉引 Qu &amp; Lu, 2025）；三題量表 <em class="q">I intend to verify the accuracy of AIGC before using it for learning tasks</em>／<em class="q">I am willing to check whether AIGC is reliable before accepting its content</em>／<em class="q">I plan to compare AIGC with other reliable sources before using it</em>（p. 6），α = .84（p. 8）。與本研究 HOI 最接近，但是預印本，正式引用前宜確認是否已出版。<br>· <strong>Liao &amp; Sundar（2026）</strong>，JCMC，開放取用：把查證定義為行為（受試者以其他來源佐證），意圖題目只在補充資料，未取得。<br>· Ni &amp; Huang（2025）題名即為「查證 AI 資訊的意圖」，全文付費，未讀。</p></div></li>
+    <li><div><h4>④ 2.2.2：H3b 也有反方向的理由</h4><p>論文 2.2.2 寫「由於人類監督傾向與團隊互動強度之間的關係尚無直接的實證研究，故H3b屬探索性假說」。<br><strong>反方向理由（本研究的推論，非文獻）：</strong>監督傾向較高的個體，可能因需要確認彼此產出的一致性而增加與成員的互動，也可能直接向GAI或其他資料來源查證，而不需經由成員；與 5.1.4「傾向自行查找與修正」為同一邏輯。<br>Sterz 等人（2024）的兩項限制已寫進 5.1.3，見 <a class="xref" href="#s5-E">第五章 E 條</a>。</p></div></li>
+    <li><div><h4>⑤ 2.1.3：H2 的實務旁證 —— 須向他人說明時，開發者逐行檢視（Dhanorkar 等人，2026）</h4><p>論文未引用這一段。原文（PDF p.10 ／ 印刷 p.6447，§4.1.4 Post hoc review）：需整合新功能進既有程式碼時，事後審查 <em class="q">even more crucial, at times "more stringently than if it was a person [who wrote the code]" (P02)</em>；P17：<em class="q">I read every single line. I approve every single line. [...] For serious software engineering, especially where you're part of a broader system, it's extremely problematic if you have code where you're not exactly sure what every single line does. You show up in a meeting, there are people who need to make integration decisions that rely on you knowing exactly how this code works.</em><br>中譯：「我每一行都讀、每一行都核准。……尤其當你是更大系統的一部分時，如果你不確定每一行程式在做什麼，問題就很大。你去開會時，有人要依賴你清楚知道這段程式怎麼運作來做整合決策。」<br>用法：預期須向他人說明（開會時要能解釋）→ 更嚴格檢視 AI 產出，方向與 H2 一致。限制：受訪者為職場開發者、屬質性訪談，<strong>該段落沒有使用 accountability 一詞</strong>，連到當責是本研究的解讀。原文條目見 <a class="xref" href="#s214-AA">2.1.3 · AA 條</a>。</p></div></li>
   </ol>
   </details>
 
   <details class="fold" id="gap23">
-    <summary class="subhead fold__sum"><span class="fold__t">第二章 2.3（HRS，H4a、H4b）—— 第五章研究限制素材</span><span class="fold__btn" aria-hidden="true"></span></summary>
+    <summary class="subhead fold__sum"><span class="fold__t">HRS 與 H4a、H4b 的補充文獻</span><span class="fold__btn" aria-hidden="true"></span></summary>
   <ol class="issues">
     <li><div><h4>H-1 HRS 定義：仍找不到「面對 AI、自身角色不可取代」的正向信念構念</h4><p>文獻中的「人類獨特性」多是威脅或抗拒的框架（Złotowski、Mirbabaie），或指 AI 不可取代，方向相反。題項以 <a class="xref" href="#s231-H">Mirbabaie等人（2022）</a>為主幹。比較穩的寫法是把 HRS 定位為本研究提出、由這些鄰近構念推導的新構念，並在研究貢獻中說明。<br>相關先例：<a class="xref" href="#s232-L">Sheeran &amp; Orbell（2000）</a>、<a class="xref" href="#s232-M">Kendzierski &amp; Whitaker（1997）</a>（自我基模調節意圖→行為）；Weldon &amp; Mustari（1988）、Kerr &amp; Bruun（1983）（貢獻不可取代的題項；論文未引用此用途，未列入本表）；<a class="xref xref--lit" href="#s11-lit-karau">Karau &amp; Williams</a>（1993, p. 696）投入具獨特性時不出現懈怠。</p></div></li>
-    <li><div><h4>H-2 H4b：文獻多支持「減少求助」那個方向，但都只讀到摘要</h4><p>第二章不推 H4 的方向；H4b 為負向（HRS 高時 HOI → TII 不顯著），第五章解釋時可考慮「自認不可取代者傾向獨自查證、減少求助」。求助研究大多指出，求助被視為能力不足，自認能力高或地位高的人較少求助：Lee（2002, <em>Journal of Applied Behavioral Science, 38</em>(1), 17–35）、Lee（1997, <em>OBHDP, 72</em>(3), 336–363）、Nadler &amp; Fisher（1986）的自尊威脅模型、Butler（1998, <em>Journal of Educational Psychology, 90</em>(4)，摘要指出求助受「能力受威脅」調節，而非能力本身）。另一方向只有 Brooks等人（2015）指出求助者反而被認為更能幹，但那是旁觀者的評價。<strong>皆未讀全文</strong>，要引用得先透過圖書館取得。</p></div></li>
-    <li><div><h4>H-3 第二章 2.3.3 原本的五項限制（v1.4 移出第二章，留給第五章）</h4><p>以下為第二章 v1.3／v1.4 2.3.3 的原文，照錄未改。第二章現在只保留本節小結與研究缺口。</p>
-      <ol style="margin:.2rem 0 .6rem;padding-left:1.4rem;font-size:.88rem;color:var(--ink-2)">
-        <li>上述文獻均未直接檢驗對自身角色重要性的信念如何調節意圖轉化為後續行為的歷程，本研究提出此一調節關係係整合上述文獻所作的理論推導，而非既有實證發現的複製。</li>
-        <li>同類構念作為調節變項有負面先例，Mirbabaie等人（2022）檢驗AI認同對各項威脅來源與AI認同威脅之間關係的調節作用，六條路徑均未達顯著，該文因而主張AI認同應視為獨立的預測變項，該研究之AI認同與HRS並非同一構念，此一結果不構成直接反證，但仍應於第五章討論。</li>
-        <li>鄰近構念的區辨仍待檢驗，Elshan等人（2025）發現知識自我效能感在AI在場與社會懈怠之間具有中介作用，該構念與HRS在概念上相近而不相同，前者評估的是能力，後者評估的是自身角色的價值；本研究未納入知識自我效能感之測量，兩者之實證區辨留待後續研究，並於第五章研究限制中說明。</li>
-        <li>2.3.2中社會懈怠文獻參照對象為團隊中的其他成員而非GAI，此轉換為本研究理論推導，且Latané等人（1979）的第三項解釋為該文於討論中提出的理論說明，Mulvey與Klein（1998）所引述者為搭便車的定義而非該文所檢驗的變項，Karau與Williams（1993）的後設分析所比較者為任務是否具獨特性，三者均非針對自身貢獻價值認知的直接實證檢驗。</li>
-        <li>本研究將HRS界定為相對穩定的個體特質，但E. H. Lee等人（2026）顯示自我效能與工作意義感等自我相關認知可能隨AI使用方式而改變，且其下降在回歸手動作業後仍可能持續。因本研究採橫斷面設計，無法排除使用GAI的經驗反過來影響HRS的可能，應於第五章討論。</li>
-      </ol>
-      <p><strong>寫進第五章時要調整：</strong></p>
-      <p>· 第一項「理論推導，而非既有實證發現的複製」已併入第二章 2.3.1 的研究缺口，第五章可以不再重複，或改寫成限制的語氣。<br>· 第四項提到「Latané等人（1979）的第三項解釋」，但第二章 2.3.1 改寫後已不引用 Latané，這部分要刪，只留 Mulvey 與 Klein、Karau 與 Williams。<br>· 第五項與第二章 2.3 E. H. Lee 段末「這對本研究將HRS界定為相對穩定的特質構成限制，將於第五章討論」是同一件事，兩邊說法要一致。</p></div></li>
+    <li><div><h4>H-2 H4b：文獻多支持「減少求助」那個方向，但都只讀到摘要</h4><p>論文 5.1.4 對 H4b 負向的解釋，是「自認判斷不可取代的學生傾向自行查找與修正」，寫明是本研究的推論。求助研究大多指出，求助被視為能力不足，自認能力高或地位高的人較少求助：Lee（2002, <em>Journal of Applied Behavioral Science, 38</em>(1), 17–35）、Lee（1997, <em>OBHDP, 72</em>(3), 336–363）、Nadler &amp; Fisher（1986）的自尊威脅模型、Butler（1998, <em>Journal of Educational Psychology, 90</em>(4)，摘要指出求助受「能力受威脅」調節，而非能力本身）。另一方向只有 Brooks等人（2015）指出求助者反而被認為更能幹，但那是旁觀者的評價。<strong>皆未讀全文</strong>，要引用得先透過圖書館取得。</p></div></li>
   </ol>
   </details>
 
   <details class="fold" id="contrib">
-    <summary class="subhead fold__sum"><span class="fold__t">第五章研究貢獻候選 —— 對應文獻明確指出的研究缺口</span><span class="fold__btn" aria-hidden="true"></span></summary>
-  <p>每項貢獻都對應一篇文獻自己寫出的缺口或未來研究建議。以下為中文轉述，寫進論文前須回 PDF 抄錄原句並核對頁碼。</p>
+    <summary class="subhead fold__sum"><span class="fold__t">研究貢獻對應到的文獻缺口</span><span class="fold__btn" aria-hidden="true"></span></summary>
+  <p>每項貢獻都對應一篇文獻自己寫出的缺口或未來研究建議。以下為中文轉述，要引用原句時請回 PDF 核對。</p>
   <ol class="issues">
     <li><div><h4>貢獻 1：把社會懈怠延伸到「每位成員各自使用 GAI 助手」的集體作業</h4><p><strong>文獻缺口：</strong><a class="xref xref--lit" href="#s223-lit-elshan">Elshan 等人（2025）</a>指出，社會懈怠在傳統團隊已有記錄，但在人機團隊中尚未獲得同等關注（PDF p.1 ／ 印刷 p.121），並建議未來研究改用以生成式 AI 為基礎的隊友（PDF p.9 ／ 印刷 p.129）。<a class="xref xref--lit" href="#s223-lit-cymek">Cymek 等人（2023）</a>指出，人類團隊中降低績效的效應是否也出現在人機團隊，目前所知甚少（p.1），並建議未來研究非實體 AI（p.9）。<br><strong>本研究的回應：</strong>既有研究把 AI 或機器人當成隊友（<a class="xref xref--lit" href="#s223-lit-siemonwank">Siemon 與 Wank，2021</a>；<a class="xref xref--lit" href="#s223-lit-stieglitz">Stieglitz 等人，2022</a>；Elshan 等人，2025；Cymek 等人，2023）；本研究把 GAI 視為每位成員各自的個人助手，團隊人數不變，懈怠的形式可能從少出力轉為不監督 GAI 的產出。</p></div></li>
     <li><div><h4>貢獻 2：GAI 對成員互動的影響（協調損失）</h4><p><strong>文獻缺口：</strong><a class="xref xref--lit" href="#s223-lit-dellacqua">Dell'Acqua 等人（2026）</a>建議未來研究系統性地改變技能互補與人機比例，檢驗 AI 是否改變傳統的團隊規模原則（PDF p.22 ／ 印刷 p.1237）。<br><strong>本研究的回應：</strong>以團隊互動強度對應群體表現損失中的協調損失，檢驗監督傾向與成員互動的關係。<br><strong>注意：</strong>Li 等人（2024）摘要也寫 GAI 對團隊績效的影響仍少被探討，但該文為預印本，論文已不引用，不建議當作錨點。</p></div></li>
     <li><div><h4>貢獻 3：監督傾向的前因（AI 任務可委派性、當責）</h4><p><strong>文獻缺口：</strong><a class="xref xref--lit" href="#s211-lit-cvetkovic">Cvetkovic 與 Bittner（2022）</a>指出，從任務委派的角度研究人機協作仍少（PDF p.2，無印刷頁碼），並建議以不同族群與更多變項延伸研究（PDF p.8）。<a class="xref xref--lit" href="#s2cap-lit-lau">Lau 等人（2026）</a>指出，使用 AI 時的批判思考在實證上仍少被探討、概念也尚未界定清楚（p.2）。<br><strong>本研究的回應：</strong>以大學生的小組作業為情境，檢驗 AI 任務可委派性與當責對人類監督傾向的影響。</p></div></li>
-    <li><div><h4>貢獻 4：人類角色重要性的調節（錨點較弱）</h4><p><strong>文獻缺口：</strong><a class="xref xref--lit" href="#s231-lit-lee">E. H. Lee 等人（2026）</a>建議未來研究檢驗與 AI 相關的能力或自信，是否調節不同 AI 使用方式帶來的心理後果（p.10）。<br><strong>本研究的回應：</strong>檢驗人類角色重要性對監督傾向與個人努力投入、團隊互動強度之關係的調節。<br><strong>注意：</strong>人類角色重要性評估的是自身角色的價值，與能力或自信相近而不相同，引用時只能說是延伸，不能說直接回應。</p></div></li>
+    <li><div><h4>貢獻 4：人類角色重要性的調節（錨點較弱）</h4><p><strong>文獻缺口：</strong><a class="xref xref--lit" href="#s5-lit-lee">E. H. Lee 等人（2026）</a>建議未來研究檢驗與 AI 相關的能力或自信，是否調節不同 AI 使用方式帶來的心理後果（p.10）。<br><strong>本研究的回應：</strong>檢驗人類角色重要性對監督傾向與個人努力投入、團隊互動強度之關係的調節。<br><strong>注意：</strong>人類角色重要性評估的是自身角色的價值，與能力或自信相近而不相同，引用時只能說是延伸，不能說直接回應。</p></div></li>
   </ol>
   </details>
 
@@ -1299,7 +1298,7 @@ body:not(.show-gone) .is-gone{display:none}
     <li><div><h4><a class="xref xref--lit" href="#s214-lit-stout">Stout</a> 的作者自己說沒研究「委派後的監督」（印刷 p.8）</h4><p><em class="q">Since SAs differ in their ability to provide monitoring and control functionality, future research should also examine how SAs and their features influence delegation throughout the process.</em><br><strong>SA</strong> 是 <em class="q">software agents (SAs)</em> 的縮寫，即軟體代理人：原文指能提出建議、不經使用者介入就自主做決策並完成任務的軟體（印刷 p.2，PDF p.3）。<br>等於對方把這題留給後續研究，比「依變項不同」更有力。</p></div></li>
     <li><div><h4><a class="xref xref--lit" href="#s214-lit-stout">Stout</a> 自稱反向結果是本文主要發現（印刷 p.7）</h4><p><em class="q">The primary finding of interest is that…</em>。口試被問到競爭解釋時可以引用。</p></div></li>
     <li><div><h4><a class="xref xref--lit" href="#s223-lit-elshan">Elshan</a> (2025) 原文內部不一致</h4><p>研究一 Results 報告 <code>B = 0.12</code>、<code>B = 0.09</code>（皆正值），Summary 卻說 <em class="q">negative relationship</em>；研究二、三皆為負值。研究三的結果段與同一頁的小結段也互相矛盾；論文的批判性引用成立。</p></div></li>
-    <li><div><h4><a class="xref xref--lit" href="#s221-lit-mulvey">Mulvey &amp; Klein</a> (1998) 數字矛盾</h4><p><code>dropped from 31 to 18%</code>（差 13）卻標 <code>15%</code>；Table 8 段落誤寫 <code>group performance</code>。被問到時說明原文內部不一致。</p></div></li>
+    <li><div><h4><a class="xref xref--lit" href="#s232-lit-mulvey">Mulvey &amp; Klein</a> (1998) 數字矛盾</h4><p><code>dropped from 31 to 18%</code>（差 13）卻標 <code>15%</code>；Table 8 段落誤寫 <code>group performance</code>。被問到時說明原文內部不一致。</p></div></li>
   </ol>
   </details>
 
@@ -1318,7 +1317,7 @@ body:not(.show-gone) .is-gone{display:none}
 
 
 <footer>
-  第一章・第二章・第三章（草稿）・第四章原文證據對照表 · 依論文節次排序 · 頁碼標示採單篇 PDF 頁碼，括號內為印刷頁碼<br>
+  第一章至第五章原文證據對照表 · 依論文節次排序 · 頁碼標示採單篇 PDF 頁碼，括號內為印刷頁碼<br>
   本表僅供口試查證，不修改論文內容
 </footer>
 
@@ -1346,35 +1345,84 @@ body:not(.show-gone) .is-gone{display:none}
 function initFinder(){
   var box=document.querySelector('.finder'); if(!box) return;
   var inp=box.querySelector('.finder__in'), out=box.querySelector('.finder__n'), clr=box.querySelector('.finder__x');
-  var items=[], secs=[];
+  // 每個單位：el 本體、sec 所在節、heads 一起顯示的標題、wraps 外層（清單、表格、收合區塊）
+  var KINDS=[['q','引文'],['res','分析結果'],['new','待查證'],['memo','備忘'],['etc','索引與附註']], units=[];
+  function add(kind,el,sec,heads,wraps,text){units.push({kind:kind,el:el,sec:sec,heads:heads||[],wraps:wraps||[],text:text.toLowerCase()});}
+  function rows(kind,wrap,sec,heads,outer){
+    var trs=wrap.querySelectorAll('tbody tr'); 
+    [].forEach.call(trs,function(tr){tr.classList.add('fu'); add(kind,tr,sec,heads,(outer||[]).concat(wrap),tr.textContent);});
+    return trs.length;
+  }
+  function block(kind,ch,sec,heads,outer,byRow){
+    if(ch.tagName==='OL'||ch.tagName==='UL'){
+      [].forEach.call(ch.children,function(li,i){li.classList.add('fu'); if(ch.classList.contains('issues')) li.style.counterSet='iss '+(i+1); add(kind,li,sec,heads,(outer||[]).concat(ch),li.textContent);});
+    }else if(byRow&&ch.querySelector('table')&&rows(kind,ch,sec,heads,outer)){
+    }else add(kind,ch,sec,heads,outer,ch.textContent);
+  }
   [].forEach.call(document.querySelectorAll('[id^="frag-"] .section'),function(sec){
-    var group=null, rec={el:sec,entries:[]};
+    var group=null, ctx=[];
     [].forEach.call(sec.children,function(ch){
-      if(ch.classList.contains('srchead')){group={head:[ch],text:ch.textContent};return;}
-      if(ch.tagName==='ARTICLE'&&ch.classList.contains('entry')){
-        var it={el:ch,group:group,sec:sec,text:(ch.id+' '+ch.textContent+' '+(group?group.text:'')).toLowerCase()};
-        items.push(it); rec.entries.push(it); return;
+      var c=ch.classList;
+      if(c.contains('srchead')){group={head:[ch],text:ch.textContent}; ctx=group.head; return;}
+      if(ch.tagName==='ARTICLE'&&c.contains('entry')){
+        units.push({kind:'q',el:ch,sec:sec,heads:group?group.head:[],wraps:[],group:group,text:(ch.id+' '+ch.textContent).toLowerCase()}); return;
       }
-      if(group&&(ch.classList.contains('drive')||ch.classList.contains('biblio'))) group.head.push(ch);
+      if(c.contains('drive')||c.contains('biblio')){
+        if(group){group.head.push(ch); if(c.contains('biblio')) group.text+=' '+ch.textContent;} return;
+      }
+      if(c.contains('subhead')){ctx=[ch]; return;}
+      if(c.contains('section__head')||c.contains('tally')) return;
+      block('etc',ch,sec,ctx,[],true);
     });
-    secs.push(rec);
   });
-  var all=[].slice.call(document.querySelectorAll('[id^="frag-"] .section, [id^="frag-"] .section > *'));
-  function run(){
-    var q=inp.value.trim().toLowerCase(), terms=q?q.split(/\s+/):[];
-    all.forEach(function(el){el.classList.remove('is-hit');});
-    if(!terms.length){document.body.classList.remove('searching'); out.textContent=''; clr.hidden=true; return;}
-    document.body.classList.add('searching'); clr.hidden=false;
-    var n=0;
-    items.forEach(function(it){
-      for(var i=0;i<terms.length;i++) if(it.text.indexOf(terms[i])<0) return;
-      n++; it.el.classList.add('is-hit'); it.sec.classList.add('is-hit');
-      if(it.group) it.group.head.forEach(function(h){h.classList.add('is-hit');});
+  units.forEach(function(u){if(u.group) u.text+=' '+u.group.text.toLowerCase();});
+  var nev=document.getElementById('newev');
+  if(nev) [].forEach.call(nev.querySelectorAll('.qi-wrap'),function(w){rows('new',w,nev);});
+  [['results','res'],['askprof','memo'],['revlist','memo']].forEach(function(p){
+    var sec=document.getElementById(p[0]), ctx=[]; if(!sec) return;
+    [].forEach.call(sec.children,function(ch){
+      var c=ch.classList;
+      if(c.contains('section__head')||c.contains('revbar')) return;
+      if(c.contains('subhead')){ctx=[ch]; return;}
+      if(ch.tagName!=='DETAILS'){block(p[1],ch,sec,ctx); return;}
+      if(p[1]==='res'){add('res',ch,sec,[],[ch],ch.textContent); return;}
+      [].forEach.call(ch.children,function(x){if(x.tagName!=='SUMMARY') block('memo',x,sec,[],[ch]);});
     });
-    out.textContent=n?('找到 '+n+' 條'):'沒有符合的條目';
+  });
+  var opened=[];
+  function openFold(d){if(!d.open){d.open=true; opened.push(d);}}
+  function has(t,terms){for(var i=0;i<terms.length;i++) if(t.indexOf(terms[i])<0) return false; return true;}
+  function mark(el){el.classList.add('is-hit');}
+  function run(){
+    var q=inp.value.trim().toLowerCase(), terms=q?q.split(/\s+/):[], b=document.body.classList;
+    [].forEach.call(document.querySelectorAll('.is-hit'),function(el){el.classList.remove('is-hit');});
+    opened.forEach(function(d){d.open=false;}); opened=[];
+    out.textContent='';
+    if(!terms.length){b.remove('searching'); clr.hidden=true; return;}
+    b.add('searching'); clr.hidden=false;
+    var n={}, first={}, g=0, showGone=b.contains('show-gone');
+    units.forEach(function(u){
+      if(!has(u.text,terms)) return;
+      if(!showGone&&u.el.closest('.is-gone')){g++; return;}
+      n[u.kind]=(n[u.kind]||0)+1; if(!first[u.kind]) first[u.kind]=u.heads[0]||u.el;
+      mark(u.el); mark(u.sec); u.heads.forEach(mark);
+      u.wraps.forEach(function(w){mark(w); if(w.tagName==='DETAILS'){openFold(w);
+        [].forEach.call(w.querySelectorAll('details'),function(d){if(has(d.textContent.toLowerCase(),terms)) openFold(d);});}});
+    });
+    var any=false;
+    KINDS.forEach(function(k){
+      if(!n[k[0]]) return; any=true;
+      var x=document.createElement('button'); x.type='button'; x.className='finder__k'; x.textContent=k[1]+' '+n[k[0]];
+      x.title='跳到'+k[1];
+      x.addEventListener('click',function(){first[k[0]].scrollIntoView({block:'start'});});
+      out.appendChild(x);
+    });
+    var tail=(any?'':'沒有符合的內容')+(g?((any?'':'，')+'另有 '+g+' 條已刪除，按「顯示已刪除」可看'):'');
+    if(tail) out.appendChild(document.createTextNode(tail));
   }
   var t=null;
   inp.addEventListener('input',function(){clearTimeout(t); t=setTimeout(run,120);});
+  var tg=document.getElementById('tg-gone'); if(tg) tg.addEventListener('click',function(){setTimeout(run,0);});
   inp.addEventListener('keydown',function(e){if(e.key==='Escape'){inp.value=''; run();}});
   clr.addEventListener('click',function(){inp.value=''; run(); inp.focus();});
   document.addEventListener('click',function(e){
@@ -1607,7 +1655,7 @@ function initView(){
     var live='article.entry:not(.entry--gone)', meta=sec.querySelector('.section__meta'), v=ver[sec.closest('[id^="frag-"]').id.slice(5)];
     if(meta){
       var t=meta.textContent.replace(/\d+(?= 條)/,sec.querySelectorAll(live).length);
-      if(v) t=t.replace(/v\d+\.\d+/,v);
+      if(v) t=t.replace(/[vV]\d+\.\d+/,v);
       if(t!==meta.textContent) meta.textContent=t;
     }
     ['direct','indirect','none'].forEach(function(k){
