@@ -10,11 +10,35 @@
 (async () => {
   const out = [], files = [];
   const register = QUIZ.register;
-  QUIZ.register = s => { files.push(s); register(s); };
+  QUIZ.register = s => {
+    s.total = s.questions.length;
+    s.noExp = s.needExp ? s.questions.map((q, i) => (q.exp || '').trim() ? 0 : i + 1).filter(Boolean) : []; // register 會把沒有詳解的題目拿掉，先記下來
+    files.push(s);
+    register(s);
+  };
   const load = src => new Promise(r => { const el = document.createElement('script'); el.src = src; el.onload = () => r(true); el.onerror = () => r(false); document.head.appendChild(el); });
   const imgOk = src => new Promise(r => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = src; });
   let problems = 0;
   const err = t => { out.push('  ERROR ' + t); problems++; };
+  // 一題會用到的所有畫面：一般題庫只有解析會帶圖，統測題庫（rich）的題目、選項、文章也會
+  const shown = q => (q.rich ? stemHtml(q) + q.opts.map(o => txt(q, o)).join('\n') + pasHtml(q, true, true) : '') + expHtml(q);
+  // 統測題庫：每題都要有詳解、答案要和官方 key 一樣、詳解不能寫選項字母（選項會打亂）、題組要和題號對得上、標記要成對
+  const checkExam = s => {
+    s.noExp.forEach(n => err(`第 ${n} 題沒有詳解（網站不會出這題）`));
+    if (s.total !== 50 || s.key.length !== 50) err(`應該有 50 題和 50 個官方答案，現在是 ${s.total} 題、${s.key.length} 個答案`);
+    const groupOf = n => Object.keys(s.passages || {}).find(g => n >= +g.split('-')[0] && n <= +g.split('-')[1]);
+    s.questions.forEach(q => {
+      const n = `第 ${q.num} 題`, raw = [q.q, ...q.opts, q.exp, q.pas ? q.pas.text + (q.pas.tr || '') : ''].join('\n');
+      if (q.opts.length !== 4) err(`${n}有 ${q.opts.length} 個選項`);
+      if (q.ans !== s.key[q.num - 1]) err(`${n}的答案寫 ${q.ans}，官方答案是 ${s.key[q.num - 1]}`);
+      const letter = (q.exp + (q.pas && q.pas.tr || '')).match(/[（(][A-D][)）]|選項\s*[A-D](?![A-Za-z])|(?<![A-Za-z])[A-D]\s*選項|答案[是為選：:\s]*[A-D](?![A-Za-z])/);
+      if (letter) err(`${n}的詳解提到選項字母「${letter[0]}」`);
+      if (q.g !== groupOf(q.num)) err(`${n}的題組寫 ${q.g || '（無）'}，照題號應該是 ${groupOf(q.num) || '（無）'}`);
+      for (const t of ['u', 'uu', 'b', 'i']) if (raw.split(`[${t}]`).length !== raw.split(`[/${t}]`).length) err(`${n}的 [${t}] 沒有成對`);
+      const left = shown(q).replace(/<[^>]*>/g, '').match(/\[\/?[a-z]+[^\]]*\]|__|(^|\n)\|/);
+      if (left) err(`${n}有沒轉換的標記「${left[0].trim()}」`);
+    });
+  };
   for (const id of window.QUIZ_SUBJECTS || []) {
     const before = files.length;
     if (!await load('../quiz/data/' + id + '.js')) { out.push(`ERROR data/${id}.js 載入失敗或不存在`); problems++; continue; }
@@ -25,13 +49,14 @@
     s.questions.forEach(q => { dist[q.ans] = (dist[q.ans] || 0) + 1; });
     out.push(`${id.padEnd(16)} ${String(s.questions.length).padStart(3)} 題  答案分布 ${Object.keys(dist).sort().map(k => k + '=' + dist[k]).join(' ')}`);
     s.issues.forEach(err);
+    if (s.needExp) checkExam(s);
     s.questions.forEach(q => {
       if (seen[q.key]) err(`第 ${q.num} 題和第 ${seen[q.key]} 題題目、選項完全相同`); else seen[q.key] = q.num;
       if (new Set(q.opts).size < q.opts.length) err(`第 ${q.num} 題有重複選項`);
     });
-    const srcs = [...new Set(s.questions.flatMap(q => [...expHtml(q).matchAll(/src="([^"]+)"/g)].map(m => m[1])))];
-    for (const src of srcs) if (!await imgOk('../quiz/' + src)) err(`缺投影片圖 quiz/${src}`);
-    if (srcs.length) out.push(`  投影片圖 ${srcs.length} 張`);
+    const srcs = [...new Set(s.questions.flatMap(q => [...shown(q).matchAll(/src="([^"]+)"/g)].map(m => m[1])))];
+    for (const src of srcs) if (!await imgOk('../quiz/' + src)) err(`缺${s.needExp ? '附' : '投影片'}圖 quiz/${src}`);
+    if (srcs.length) out.push(`  ${s.needExp ? '附' : '投影片'}圖 ${srcs.length} 張`);
   }
   out.push(problems ? `共 ${problems} 個問題` : 'OK，沒有發現問題');
   document.getElementById('out').textContent = out.join('\n');

@@ -1,5 +1,9 @@
-// 科目清單：每個科目是 data/ 裡的一個檔案，這裡列檔名（不含 .js），順序就是首頁的順序
+// 科目清單：每個科目是 data/ 裡的一個檔案，這裡列檔名（不含 .js），順序就是首頁的順序（tongce- 開頭的收在「二技統測」一張卡片裡）
 window.QUIZ_SUBJECTS = [
+  "tongce-c-115",
+  "tongce-c-114",
+  "tongce-e-115",
+  "tongce-e-114",
   "finance-ch1",
   "finance-ch2",
   "logistics-ch1",

@@ -1,6 +1,6 @@
 /* ---------- 彩蛋：練習、模擬考、題庫頁隨機冒出 mat/ 的圖 ---------- */
 const rand = (a, b) => a + Math.random() * (b - a);
-const eggActive = () => /^#\/s\/[^/]+\/(practice|exam|wrong|browse)$/.test(location.hash);
+const eggActive = () => /^#\/[sz]\/[^/]+\/(practice|exam|wrong|browse|daily)$/.test(location.hash);
 // 有配音效的圖：出現時依序播放這些音檔，圖會停到音效播完
 const EGG_SOUNDS = {
   '2760547738392319602.webp': ['gym1.mp3', 'gym2.mp3'],

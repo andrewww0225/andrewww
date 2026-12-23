@@ -15,22 +15,44 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
 | `style.css` | 全部樣式（含深色模式） |
 | `app.js` | 題庫註冊 `QUIZ.register`、路由、首頁／科目頁／練習／模擬考／錯題本／瀏覽題庫、`expHtml()` 解析 |
 | `eggs.js` | 彩蛋：隨機冒圖、音效 `EGG_SOUNDS`、音量、各圖比例面板 |
+| `tongce.js` | 二技統測的入口頁、每日 10 題、錯題 1／3／7／14 天再出現 |
 | `data/subjects.js` | 科目清單，順序＝首頁順序 |
 | `data/<科目>-ch<N>.js` | 一章一檔：`QUIZ.register({group, groupName, id, name, slides?, questions:[{q, opts, ans:"B", exp?}]})`，題目照課本原題號排 |
+| `data/tongce-<c 國文｜e 英文>-<學年>.js` | 二技統測考古題，一年一檔，格式見下面「二技統測」 |
+| `img/tongce/` | 統測題目附圖 |
 | `data/mat.js` | 彩蛋圖片清單（靜態網站讀不到資料夾，新增圖片要加在這） |
 | `data/essays.js` | 簡答題重點 `QUIZ_ESSAYS[科目id] = [{q, a(HTML), src}]`；有資料的科目才會在科目頁出現入口（`#/s/<科目>/essay`）。答案只照課本照片寫，不從選擇題推 |
 | `data/guesses.js` | Claude 推測之申論題 `QUIZ_GUESSES[科目id] = [{ch, q, a(HTML), src, star?}]`，入口 `#/s/<科目>/guess`，和簡答題共用 `renderEssay()`；只照課本照片寫 |
 | `mat/` | 彩蛋圖片與音效 |
 | `slides/<id>/p<N>.jpg` | 投影片頁圖；資料檔有 `slides` 時，exp 裡的「投影片 p16、p2～3」會顯示對應圖片 |
 
-- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`。
-- 設定存在 localStorage：`quiz:prefs`；錯題本也存在瀏覽器裡。
+- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`；統測是 `#/z/tongce`、`#/z/tongce/daily`。
+- 都存在 localStorage，手機和電腦不會同步：設定 `quiz:prefs`、錯題本 `quiz:wrong:<科目>`、統測每日進度 `quiz:daily:tongce`。
 
-## 工具（tools/，都用 Windows PowerShell 5.1 跑；本機沒有 node/python）
+## 二技統測
+
+- 考試日 2027-04-25，共同類，只有國文、英文。現在有 115、114 學年度，共 200 題。
+- 資料檔可以直接改（一題一段，多行文字用反引號）。和一般題庫不同的欄位：
+  - `zone: "tongce"`：首頁收在同一張卡片，題目代號用「卷名#題號」，改錯字不會弄丟錯題紀錄。
+  - `rich: true`：文字可以用標記：`[u]`、`[uu]`、`[b]`、`[i]`、`____`、`__①__`、`[img:檔名 寬x高]`、`|` 開頭的表格，說明在 `app.js` 的 `rich()`。
+  - `passages` 和題目的 `g`：同一篇文章的題組，會綁在一起照順序出。`title`、`tr`（翻譯或大意）作答後才顯示。
+  - `sec`：大題。模擬考照整份考卷的比例，從各大題出題。
+  - `needExp: true`：沒有 `exp` 的題目不會出現。`key` 是官方標準答案，檢查工具拿來核對 `ans`。
+- 詳解由 Claude 寫，頁面要保留「詳解由 Claude 撰寫，答案以統測中心公布為準」。選項順序會打亂，所以詳解要寫選項內容，不能寫 A、B、C、D。
+- 不接 LoL 懲罰（不碰 `fitness/`、`jj.json`）。
+- 補其他年份（每支程式開頭有用法，都用 `py -I` 跑，工作檔放暫存資料夾，不進 repo）：
+  1. 先問 Andrew 能不能下載，再從 `https://web1.tcte.edu.tw/EXAM/<學年>_2y/` 抓試題 docx、pdf 和標準答案 pdf。
+  2. `tools/tongce/` 依序跑 `docx2json.py`、`parse.py`、`tosrc.py`，再對照頁面圖片補底線、表格、附圖。
+  3. 寫 `keys.json`，跑 `check_src.py` 和官方 PDF 核對。
+  4. 請沒看過答案的獨立代理先作答，和官方答案比對；再寫詳解，另外找獨立代理審。字音、字形、成語查教育部辭典。
+  5. `build.py` 產生資料檔，加進 `data/subjects.js`，跑 `check-bank.ps1`。
+
+## 工具（tools/，`.ps1` 用 Windows PowerShell 5.1 跑；`tongce/` 的 Python 用 `py -I` 跑）
 
 - 檢查題庫：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-bank.ps1`
   - 用無頭 Edge 跑 `tools/check.html`（直接用網站的 app.js）。
   - 印出各章題數、答案分布、格式錯誤、重複題、缺少的投影片圖。
+  - 統測題庫另外查：缺詳解、答案和官方 `key` 不同、詳解寫到選項字母、題組編號、標記沒成對、缺附圖。
   - 新增或修改題庫後先跑這個，不用開瀏覽器。
   - 要用 PowerShell 工具跑（先設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`）；從 Bash 呼叫會印「Could not read report」。
 - 投影片轉圖：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\pdf-pages.ps1 -Pdf <pdf> -OutDir quiz\slides\<id> -Pages "3,14,15"`
@@ -49,4 +71,4 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
   - 預覽會吃到舊快取：先 `fetch(檔名, {cache:'reload'})` 再重新整理。
 - 換掉音檔內容時，要把 `eggs.js` 的 `EGG_SOUND_VER` 加 1，不然瀏覽器會播舊檔。
 - GitHub Pages 快取約 10 分鐘，push 後舊訪客最多 10 分鐘才看到新版。
-- commit 可以直接做；push 一定等 Andrew 說。
+- commit 可以直接做；push 一定等 Andrew 說。有沒推的 commit 時，每晚 22:00 的 LoL 同步會停，所以整批做完再 commit，並提醒 Andrew 推。

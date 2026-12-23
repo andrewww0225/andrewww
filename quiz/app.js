@@ -13,10 +13,19 @@ window.QUIZ = {
       const ans = Array.isArray(q.a) ? q.a : [q.a];
       if (!Array.isArray(q.opts) || q.opts.length < 2) s.issues.push(`第 ${i + 1} 題選項不足`);
       else if (!ans.every(a => q.opts.includes(a))) s.issues.push(`第 ${i + 1} 題的答案不在選項裡`);
-      q.key = hash(q.q + '|' + (q.opts || []).join('|'));
+      // 統測用卷名加題號當代號，之後修錯字才不會弄丟錯題紀錄
+      q.key = s.zone ? s.id + '#' + (i + 1) : hash(q.q + '|' + (q.opts || []).join('|'));
       q.num = i + 1; // 課本原題號（資料檔照課本順序寫）
+      q.sid = s.group || s.id; // 錯題記在哪個科目（每日 10 題會混著兩科）
       if (s.slides) q.slides = s.slides;
+      if (s.rich) q.rich = true; // 題目和詳解用 rich() 的標記
+      if (q.g) { // 同一篇文章的題組
+        q.pas = (s.passages || {})[q.g];
+        if (q.pas) q.pas.trName = s.trName;
+        else s.issues.push(`第 ${i + 1} 題找不到文章 ${q.g}`);
+      }
     });
+    if (s.needExp) s.questions = s.questions.filter(q => (q.exp || '').trim()); // 沒有詳解就不出這題，check-bank 會列出來
     if (!s.group) {
       subjects[s.id] = s;
       subjectOrder.push(s.id);
@@ -25,7 +34,7 @@ window.QUIZ = {
     // 有 group 的檔案是某科目的一章，併進同一個科目
     let g = subjects[s.group];
     if (!g) {
-      g = subjects[s.group] = { id: s.group, name: s.groupName, chapters: [], questions: [], issues: [] };
+      g = subjects[s.group] = { id: s.group, name: s.groupName, zone: s.zone, chapters: [], questions: [], issues: [] };
       subjectOrder.push(s.group);
     }
     s.questions.forEach(q => { q.chapter = s.name; });
@@ -83,9 +92,59 @@ function slidesHtml(q) {
       for (let n = +a; n <= Math.min(+(b || a), +a + 5); n++) pages.add(n);
   return [...pages].map(n => `<img class="slide" src="${q.slides}p${n}.jpg" loading="lazy" alt="投影片 p${n}">`).join('');
 }
+// 統測題庫的標記：[u]底線[/u]、[uu]雙底線[/uu]、[b]、[i]、____ 空格、__①__ 編號的空格、[img:檔名 寬x高] 獨佔一行，
+// | 開頭的行是表格（! 標題格、^ 和上面那格合併、< 和左邊那格合併）。先 esc() 再換成標籤，資料裡寫 HTML 不會生效
+const richInline = s => esc(s)
+  .replace(/\[(\/?)([ubi])\]/g, '<$1$2>')
+  .replace(/\[uu\]/g, '<u class="uu">').replace(/\[\/uu\]/g, '</u>')
+  .replace(/__([①-⑳甲乙丙丁])__/g, '<span class="bl">$1</span>')
+  .replace(/_{4,}/g, '<span class="bl">　　</span>');
+function richTable(lines) {
+  const rows = lines.map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+  return `<div class="tbl"><table>${rows.map((r, y) => `<tr>${r.map((c, x) => {
+    if (c === '^' || c === '<') return '';
+    let down = 1, right = 1;
+    while (rows[y + down] && rows[y + down][x] === '^') down++;
+    while (r[x + right] === '<') right++;
+    const tag = c[0] === '!' ? 'th' : 'td';
+    return `<${tag}${down > 1 ? ` rowspan="${down}"` : ''}${right > 1 ? ` colspan="${right}"` : ''}>${richInline(c.replace(/^!/, ''))}</${tag}>`;
+  }).join('')}</tr>`).join('')}</table></div>`;
+}
+function rich(text) {
+  let html = '', table = [], br = ''; // 表格和圖自己就佔一行，後面的文字不用再換行
+  const endTable = () => { if (table.length) { html += richTable(table); table = []; br = ''; } };
+  for (const line of String(text).split('\n')) {
+    if (line[0] === '|') { table.push(line); continue; }
+    endTable();
+    const img = line.match(/^\[img:([\w.-]+) (\d+)x(\d+)\]$/);
+    if (img) {
+      const [, name, w, h] = img;
+      html += `<a class="fig${+h > +w ? ' tall' : ''}" href="img/tongce/${name}" target="_blank" rel="noopener"><img src="img/tongce/${name}" width="${w}" height="${h}" loading="lazy" alt="題目附圖，點一下看大圖"></a>`;
+      br = '';
+    } else {
+      html += br + richInline(line);
+      br = '\n';
+    }
+  }
+  endTable();
+  return html;
+}
+const txt = (q, s) => q.rich ? rich(s) : esc(s);
+// 詳解行首的【理由】【其他選項】…標成小標
+const richLabels = s => rich(s).replace(/(^|\n)【([^】]{1,6})】/g, '$1<b class="lb">$2</b>　');
+// 題目文字：對話、附表格這種有好幾行的用一般粗細，整段粗體不好讀
+const stemHtml = (q, id) => `<div class="q-text${q.rich && q.q.includes('\n') ? ' long' : ''}"${id ? ` id="${id}"` : ''}>${txt(q, q.q)}</div>`;
+// 題組的文章。標題會透露文章主題，作答後（done）才顯示
+function pasHtml(q, open, done, attrs = '') {
+  if (!q.pas) return '';
+  return `<details class="pas" ${open ? 'open' : ''} ${attrs}><summary>文章${done ? '：' + esc(q.pas.title) : ''}</summary><div>${rich(q.pas.text)}</div></details>`;
+}
+const srcLabel = q => q.rich ? `${q.chapter} 第 ${q.num} 題` : q.chapter;
 // 解析：預設把投影片放在文字上面；練習模式傳 false，圖改放到「下一題」按鈕下面，才不會把按鈕擠下去
 function expHtml(q, withSlides = true) {
   if (!q.exp) return '';
+  if (q.rich) return `<div class="exp">${richLabels(q.exp)}${q.pas && q.pas.tr
+    ? `<details class="pas"><summary>${esc(q.pas.trName)}</summary><div>${richLabels(q.pas.tr)}</div></details>` : ''}</div>`;
   return `<div class="exp">${withSlides ? slidesHtml(q) : ''}${esc(q.exp)}</div>`;
 }
 const LETTERS = 'ABCDEFGHIJ';
@@ -100,18 +159,67 @@ function shuffle(arr) {
 // 選項裡有「以上皆是」「選項(A)(B)」之類參照順序的字樣時，不打亂這題的選項
 const ORDER_BOUND = /以上|皆是|皆非|皆對|皆錯|兩者|前述|選項|[（(][A-Ea-e][)）]/;
 const answersOf = q => Array.isArray(q.a) ? q.a : [q.a];
+// 統測有整組選項都是「①②」「甲、丙」這種組合的，照原本順序比較好找
+const COMBO = /^[①-⑳甲乙丙丁戊ⅠⅡⅢⅣ、，\s]+$/;
+const keepOrder = q => q.opts.some(o => ORDER_BOUND.test(o)) || (q.rich && q.opts.every(o => COMBO.test(o)));
 
-function buildItems(questions, size) {
-  let list = prefs.shuffleQ ? shuffle(questions) : [...questions];
-  if (size !== 'all') list = list.slice(0, Number(size));
-  return list.map(q => ({
-    q,
-    opts: prefs.shuffleO && !q.opts.some(o => ORDER_BOUND.test(o)) ? shuffle(q.opts) : [...q.opts],
-    multi: Array.isArray(q.a),
-    picked: [],
-    judged: false,
-    correct: false
-  }));
+// 出題單位：一般題目一題一個；同一篇文章的題目綁成一個，不拆開、照原本順序
+function unitsOf(questions) {
+  const units = [];
+  for (const q of questions) {
+    const last = units[units.length - 1];
+    if (q.pas && last && last[0].pas === q.pas) last.push(q); else units.push([q]);
+  }
+  return units;
+}
+// fits[i][r]：只用第 i 個以後的單位，能不能剛好湊到 r 題
+function fitTable(units, n) {
+  const fits = units.map(() => []);
+  fits.push([true]);
+  for (let i = units.length - 1; i >= 0; i--)
+    for (let r = 0; r <= n; r++) fits[i][r] = !!(fits[i + 1][r] || (r >= units[i].length && fits[i + 1][r - units[i].length]));
+  return fits;
+}
+// 從前面開始挑，剛好湊滿 n 題（全是單題時就等於取前 n 題）；題組湊不出剛好 n 題就取最接近又不超過的
+function pickUnits(units, n) {
+  const fits = fitTable(units, n);
+  while (!fits[0][n]) n--;
+  return units.filter((u, i) => {
+    if (u.length > n || !fits[i + 1][n - u.length]) return false;
+    n -= u.length;
+    return true;
+  });
+}
+const mixed = units => prefs.shuffleQ ? shuffle(units) : units;
+// 統測模擬考：各大題（sec）照整份考卷的比例出題，也照考卷的大題順序排
+function pickBySection(questions, n) {
+  const secs = [...new Set(questions.map(q => q.sec))].map(sec => mixed(unitsOf(questions.filter(q => q.sec === sec))));
+  let best = [{ off: 0, take: [] }]; // best[t]：前幾個大題共出 t 題時，離比例最近的分法
+  for (const units of secs) {
+    const want = units.flat().length / questions.length * n, fits = fitTable(units, n)[0], next = [];
+    best.forEach((b, t) => {
+      for (let k = 0; t + k <= n; k++) {
+        const off = b.off + (k - want) ** 2;
+        if (fits[k] && !(next[t + k] && next[t + k].off <= off)) next[t + k] = { off, take: [...b.take, k] };
+      }
+    });
+    best = next;
+  }
+  while (!best[n]) n--;
+  return secs.flatMap((units, i) => pickUnits(units, best[n].take[i]));
+}
+
+const toItem = q => ({
+  q,
+  opts: prefs.shuffleO && !keepOrder(q) ? shuffle(q.opts) : [...q.opts],
+  multi: Array.isArray(q.a),
+  picked: [],
+  judged: false,
+  correct: false
+});
+function buildItems(questions, size, bySection) {
+  const n = size === 'all' ? questions.length : Math.min(Number(size), questions.length);
+  return (bySection ? pickBySection(questions, n) : pickUnits(mixed(unitsOf(questions)), n)).flat().map(toItem);
 }
 
 function judge(item) {
@@ -120,15 +228,16 @@ function judge(item) {
   item.judged = true;
   if (!item.picked.length) return; // 模擬考沒寫的題目算錯，但不收進錯題本
   // 答錯加進錯題本，答對就從錯題本移除
-  const w = getWrong(session.subjectId);
+  const id = item.q.sid, w = getWrong(id);
   if (item.correct) delete w[item.q.key];
   else w[item.q.key] = (w[item.q.key] || 0) + 1;
-  setWrong(session.subjectId, w);
+  setWrong(id, w);
+  if (subjects[id].zone) tongceMark(item.q, item.correct); // 排下次出現的日子，在 tongce.js
 }
 
 /* ---------- 路由 ---------- */
 let session = null;
-const go = h => { if (location.hash === h) route(); else location.hash = h; };
+const go = h => { window.scrollTo(0, 0); if (location.hash === h) route(); else location.hash = h; };
 window.addEventListener('hashchange', route);
 
 function route() {
@@ -142,6 +251,7 @@ function route() {
     if (!session || session.subjectId !== id || session.mode !== mode) return location.replace('#/s/' + id);
     return mode === 'exam' ? renderExam() : renderPractice();
   }
+  if (parts[0] === 'z' && parts[1] === 'tongce') return renderTongce(parts[2]);
   renderHome();
 }
 
@@ -149,7 +259,9 @@ function route() {
 function renderHome() {
   session = null;
   document.title = '土豆集散地';
+  let zoneShown = false; // 統測的科目收在同一張卡片裡
   const cards = subjectOrder.filter(id => subjects[id]).map(id => {
+    if (subjects[id].zone) { const first = !zoneShown; zoneShown = true; return first ? tongceCard() : ''; }
     const s = subjects[id], w = wrongCount(id);
     return `<button class="card subject" onclick="go('#/s/${id}')">
       <div><div class="name">${esc(s.name)}</div>
@@ -161,10 +273,11 @@ function renderHome() {
 }
 
 /* ---------- 科目頁 ---------- */
-function sizeSelect(name, value, total, choices) {
-  const opts = choices.filter(n => n < total).map(n => `<option value="${n}" ${value == n ? 'selected' : ''}>${n} 題</option>`).join('');
+const sizeLabel = (n, all) => `${all ? '全部 ' : ''}${n} 題`;
+function sizeSelect(name, value, total, choices, label = sizeLabel) {
+  const opts = choices.filter(n => n < total).map(n => `<option value="${n}" ${value == n ? 'selected' : ''}>${label(n)}</option>`).join('');
   return `<select onchange="prefs.${name}=this.value;savePrefs()">${opts}
-    <option value="all" ${value === 'all' || Number(value) >= total ? 'selected' : ''}>全部 ${total} 題</option></select>`;
+    <option value="all" ${value === 'all' || Number(value) >= total ? 'selected' : ''}>${label(total, true)}</option></select>`;
 }
 
 function renderSubject(id) {
@@ -172,8 +285,12 @@ function renderSubject(id) {
   const s = subjects[id], qs = pool(id), total = qs.length, w = wrongCount(id, qs);
   const last = store.get('quiz:last:' + id, null);
   const sel = s.chapters ? selectedChapters(id) : [];
+  const zone = !!s.zone; // 統測：章節＝學年度，題數用考卷的說法
+  const examLabel = zone ? (n, all) => n === 50 ? '整份 50 題' : sizeLabel(n, all && n > 100) : sizeLabel;
   const chapterCard = s.chapters && s.chapters.length > 1 ? `
-    <div class="card"><h2>章節</h2><p class="muted" style="margin:0 0 10px">點章節可以只刷那幾章（可以多選），點「全部」就是整個科目。</p>
+    <div class="card"><h2>${zone ? '學年度' : '章節'}</h2><p class="muted" style="margin:0 0 10px">${zone
+      ? '點學年度可以只刷那幾年（可以多選），點「全部」就是所有年份。'
+      : '點章節可以只刷那幾章（可以多選），點「全部」就是整個科目。'}</p>
       <div class="chips">
         <button class="chip ${sel.length ? '' : 'on'}" onclick="toggleChapter('${id}', null)">全部 ${s.questions.length} 題</button>
         ${s.chapters.map((c, k) => `<button class="chip ${sel.includes(c.name) ? 'on' : ''}"
@@ -181,13 +298,16 @@ function renderSubject(id) {
       </div></div>` : '';
   document.title = s.name + '｜土豆集散地';
   $app.innerHTML = `
-    <div class="topbar"><button class="link-btn" onclick="go('#/')">‹ 所有科目</button></div>
+    <div class="topbar">${zone ? `<button class="link-btn" onclick="go('${TONGCE}')">‹ 二技統測</button>`
+      : `<button class="link-btn" onclick="go('#/')">‹ 所有科目</button>`}</div>
     <h1>${esc(s.name)}</h1>
-    <p class="muted" style="margin-top:0">${sel.length ? `已選 ${sel.length} 章・` : ''}共 ${total} 題${last ? `　·　上次模擬考 ${last.score} / ${last.total}` : ''}</p>
+    <p class="muted" style="margin-top:0">${sel.length ? `已選 ${sel.length} ${zone ? '個學年度' : '章'}・` : ''}共 ${total} 題${last ? `　·　上次模擬考 ${last.score} / ${last.total}` : ''}</p>
+    ${zone ? `<p class="muted">${TONGCE_NOTE}</p>` : ''}
     ${s.issues.length ? `<div class="warn">題庫有問題，這些題目可能無法正確批改：${s.issues.map(esc).join('、')}</div>` : ''}
     <div class="card mode">
       <h2>瀏覽題庫</h2>
-      <p class="muted">照章節和課本原題號列出全部 ${s.questions.length} 題和答案，不計分。</p>
+      <p class="muted">${zone ? `照學年度和原題號列出全部 ${s.questions.length} 題、答案和詳解，不計分。`
+        : `照章節和課本原題號列出全部 ${s.questions.length} 題和答案，不計分。`}</p>
       <div class="row"><button class="btn secondary" onclick="go('#/s/${id}/browse')">打開題庫</button></div>
     </div>
     ${essaysOf(id).length ? `<div class="card mode">
@@ -203,14 +323,14 @@ function renderSubject(id) {
     ${chapterCard}
     <div class="card mode">
       <h2>練習模式</h2>
-      <p class="muted">一次一題，選完馬上知道對錯和正確答案。</p>
+      <p class="muted">${zone ? '一次一題，選完馬上看對錯和詳解。同一篇文章的題目會接著出。' : '一次一題，選完馬上知道對錯和正確答案。'}</p>
       <div class="row">${sizeSelect('practiceSize', prefs.practiceSize, total, [10, 20, 50, 100])}
         <button class="btn" onclick="start('${id}','practice')">開始練習</button></div>
     </div>
     <div class="card mode">
       <h2>模擬考</h2>
-      <p class="muted">全部寫完再交卷，交卷後一次批改、算分數。</p>
-      <div class="row">${sizeSelect('examSize', prefs.examSize, total, [20, 50, 100])}
+      <p class="muted">${zone ? '全部寫完再交卷，交卷後一次批改、看詳解。各大題的題數照真正的考卷比例。' : '全部寫完再交卷，交卷後一次批改、算分數。'}</p>
+      <div class="row">${sizeSelect('examSize', prefs.examSize, total, [20, 50, 100], examLabel)}
         <button class="btn" onclick="start('${id}','exam')">開始考試</button></div>
     </div>
     <div class="card mode">
@@ -266,17 +386,19 @@ function renderBrowse(id) {
   session = null;
   const s = subjects[id], qs = s.questions, w = getWrong(id), show = prefs.browseAns !== false;
   const chs = s.chapters || [];
-  let lastCh = null;
+  let lastCh = null, lastPas = null;
   const cards = qs.map(q => {
     const head = q.chapter && q.chapter !== lastCh
       ? `<h2 class="browse-ch" id="bc${chs.findIndex(c => c.name === q.chapter)}">${esc(q.chapter)}</h2>` : '';
     lastCh = q.chapter;
+    const pas = q.pas && q.pas !== lastPas ? `<div class="card">${pasHtml(q, true, show)}</div>` : '';
+    lastPas = q.pas;
     const ans = answersOf(q);
     const opts = q.opts.map((o, k) => `<div class="opt static ${show && ans.includes(o) ? 'right' : ''}">
-      <span class="key">${LETTERS[k]}</span><span class="txt">${esc(o)}</span></div>`).join('');
-    return `${head}<div class="card">
+      <span class="key">${LETTERS[k]}</span><span class="txt">${txt(q, o)}</span></div>`).join('');
+    return `${head}${pas}<div class="card">
       <div class="q-meta"><span>第 ${q.num} 題 ${Array.isArray(q.a) ? '<b>（複選）</b>' : ''}</span>${w[q.key] ? `<span class="pill">錯過 ${w[q.key]} 次</span>` : ''}</div>
-      <div class="q-text">${esc(q.q)}</div>
+      ${stemHtml(q)}
       <div class="opts">${opts}</div>
       ${show ? `<div class="feedback ok">答案：${ans.map(a => LETTERS[q.opts.indexOf(a)]).join('')}${expHtml(q)}</div>` : ''}</div>`;
   }).join('');
@@ -286,9 +408,9 @@ function renderBrowse(id) {
       <span class="title">${esc(s.name)}・瀏覽題庫</span>${eggBtn()}</div>
     <div class="card toggles"><label><input type="checkbox" ${show ? 'checked' : ''}
       onchange="prefs.browseAns=this.checked;savePrefs();renderBrowse('${id}')"> 顯示答案</label>
-      <p class="muted" style="margin:4px 0 0">共 ${qs.length} 題</p></div>
+      <p class="muted" style="margin:4px 0 0">共 ${qs.length} 題${s.zone ? '。' + TONGCE_NOTE : ''}</p></div>
     ${chs.length > 1 ? `<div class="jump">${chs.map((c, k) => `<button class="chip"
-      onclick="document.getElementById('bc${k}').scrollIntoView()">${esc(c.name.split(' ')[0])}</button>`).join('')}</div>` : ''}
+      onclick="document.getElementById('bc${k}').scrollIntoView()">${esc(s.zone ? c.name : c.name.split(' ')[0])}</button>`).join('')}</div>` : ''}
     ${cards}`;
 }
 
@@ -303,12 +425,14 @@ function start(id, mode) {
     const w = getWrong(id);
     items = buildItems(qs.filter(q => w[q.key]), 'all');
   } else {
-    items = buildItems(qs, mode === 'exam' ? prefs.examSize : prefs.practiceSize);
+    items = buildItems(qs, mode === 'exam' ? prefs.examSize : prefs.practiceSize, mode === 'exam' && subjects[id].zone);
   }
   if (!items.length) return alert('這個科目還沒有題目。');
-  session = { subjectId: id, mode, items, i: 0, finished: false, shownAt: 0 };
+  session = newSession({ subjectId: id, base: '#/s/' + id, back: '回科目', title: subjects[id].name, mode, items });
   go(`#/s/${id}/${mode}`);
 }
+// base 是結束後要回去的頁面，back 是那個按鈕的字；統測每日 10 題在 tongce.js 自己組
+const newSession = o => ({ i: 0, finished: false, shownAt: 0, ...o });
 
 /* ---------- 練習模式 / 錯題本 ---------- */
 function optButtons(item, idx, onPick) {
@@ -320,7 +444,7 @@ function optButtons(item, idx, onPick) {
       else if (item.picked.includes(o)) cls += ' wrong';
     } else if (item.picked.includes(o)) cls += ' picked';
     return `<button class="${cls}" ${item.judged ? 'disabled' : ''} onclick="${onPick}(${idx},${k})">
-      <span class="key">${LETTERS[k]}</span><span class="txt">${esc(o)}</span></button>`;
+      <span class="key">${LETTERS[k]}</span><span class="txt">${txt(item.q, o)}</span></button>`;
   }).join('');
 }
 
@@ -328,25 +452,26 @@ function feedbackHTML(item) {
   if (!item.judged) return '';
   const exp = expHtml(item.q, false);
   if (item.correct) return `<div class="feedback ok">✓ 答對了${exp}</div>`;
-  return `<div class="feedback bad">✗ 答錯了，正確答案：${esc(answersOf(item.q).join('、'))}${exp}</div>`;
+  return `<div class="feedback bad">✗ 答錯了，正確答案：${txt(item.q, answersOf(item.q).join('、'))}${exp}</div>`;
 }
 
 function renderPractice() {
   if (session.finished) return renderPracticeResult();
   const { items, i } = session, item = items[i];
   const done = items.filter(t => t.judged).length, right = items.filter(t => t.correct).length;
-  const title = session.mode === 'wrong' ? '錯題本' : '練習模式';
+  const title = { wrong: '錯題本', daily: '每日練習' }[session.mode] || '練習模式';
   let action = '';
   if (item.judged) action = `<button class="btn" onclick="nextQ()">${i + 1 < items.length ? '下一題' : '看結果'}</button>`;
   else if (item.multi) action = `<button class="btn" ${item.picked.length ? '' : 'disabled'} onclick="confirmMulti()">確認答案</button>`;
   $app.innerHTML = `
     <div class="topbar"><button class="link-btn" onclick="quitSession()">‹ 結束</button>
-      <span class="title">${esc(subjects[session.subjectId].name)}・${title}</span>${eggBtn()}</div>
+      <span class="title">${esc(session.title)}・${title}</span>${eggBtn()}</div>
     <div class="progress"><div style="width:${done / items.length * 100}%"></div></div>
     <div class="card">
       <div class="q-meta"><span>第 ${i + 1} / ${items.length} 題 ${item.multi ? '<b>（複選）</b>' : ''}</span><span>答對 ${right} / ${done}</span></div>
-      ${item.q.chapter ? `<div class="q-chapter">${esc(item.q.chapter)}</div>` : ''}
-      <div class="q-text">${esc(item.q.q)}</div>
+      ${item.q.chapter ? `<div class="q-chapter">${session.subjectId ? '' : esc(subjects[item.q.sid].name) + '・'}${esc(srcLabel(item.q))}${item.review ? '<span class="pill">之前寫錯</span>' : ''}</div>` : ''}
+      ${pasHtml(item.q, !session.pasClosed, item.judged, 'ontoggle="session.pasClosed=!this.open"')}
+      ${stemHtml(item.q, item.q.pas && 'stem')}
       <div class="opts">${optButtons(item, i, 'pickPractice')}</div>
       ${feedbackHTML(item)}
       <div class="actions">${action}</div>
@@ -364,6 +489,7 @@ function pickPractice(idx, k) {
   } else {
     item.picked = [o];
     judge(item);
+    if (session.mode === 'daily') dailySave(item);
   }
   renderPractice();
 }
@@ -376,50 +502,56 @@ function confirmMulti() {
 }
 
 function nextQ() {
+  const pas = session.items[session.i].q.pas;
   if (session.i + 1 < session.items.length) { session.i++; session.shownAt = Date.now(); }
   else session.finished = true;
+  const same = !session.finished && pas && session.items[session.i].q.pas === pas;
+  if (!same) session.pasClosed = false;
   renderPractice();
   window.scrollTo(0, 0);
+  if (same) document.getElementById('stem').scrollIntoView(); // 還是同一篇文章：直接停在題目，往上滑就是文章
 }
 
 function quitSession() {
   const answered = session.items.some(t => t.judged || t.picked.length);
   if (session.mode === 'exam' && !session.finished && answered && !confirm('還沒交卷，確定要離開？作答內容不會保留。')) return;
   if (session.mode !== 'exam' && !session.finished && answered && session.items.some(t => t.judged)) {
+    if (session.mode === 'daily') return go(session.base); // 進度已經存好，回去可以接著寫
     session.finished = true;
     return renderPracticeResult();
   }
-  go('#/s/' + session.subjectId);
+  go(session.base);
 }
 
 function renderPracticeResult() {
   const judged = session.items.filter(t => t.judged), right = judged.filter(t => t.correct).length;
   const wrongItems = judged.filter(t => !t.correct);
   $app.innerHTML = `
-    <div class="topbar"><button class="link-btn" onclick="go('#/s/${session.subjectId}')">‹ 回科目</button><span class="title"></span>${eggBtn()}</div>
+    <div class="topbar"><button class="link-btn" onclick="go('${session.base}')">‹ ${session.back}</button><span class="title"></span>${eggBtn()}</div>
     <div class="card" style="text-align:center">
-      <div class="muted">${session.mode === 'wrong' ? '錯題本' : '練習'}結束</div>
+      <div class="muted">${session.mode === 'daily' ? `今日 ${session.items.length} 題寫完了` : `${session.mode === 'wrong' ? '錯題本' : '練習'}結束`}</div>
       <div class="score">${right} / ${judged.length}</div>
-      <div class="muted">${judged.length ? Math.round(right / judged.length * 100) : 0}%</div>
+      <div class="muted">${judged.length ? Math.round(right / judged.length * 100) : 0}%${session.mode === 'daily' && wrongItems.length ? '・寫錯的明天會再出現' : ''}</div>
       <div class="actions" style="justify-content:center">
         ${wrongItems.length ? `<button class="btn" onclick="redoWrong()">再練這次錯的 ${wrongItems.length} 題</button>` : ''}
-        <button class="btn secondary" onclick="go('#/s/${session.subjectId}')">回科目</button>
+        <button class="btn secondary" onclick="go('${session.base}')">${session.back}</button>
       </div>
     </div>
     ${wrongItems.map(t => reviewCard(t)).join('')}`;
 }
 
 function reviewCard(t) {
-  return `<div class="card"><div class="q-text">${esc(t.q.q)}</div>
-    <div class="muted">你的答案：${esc(t.picked.join('、') || '未作答')}</div>
-    <div style="color:var(--ok);font-weight:bold">正確答案：${esc(answersOf(t.q).join('、'))}</div>
+  return `<div class="card">${t.q.rich ? `<div class="q-chapter">${esc(srcLabel(t.q))}</div>` : ''}${pasHtml(t.q, false, true)}${stemHtml(t.q)}
+    <div class="muted">你的答案：${txt(t.q, t.picked.join('、') || '未作答')}</div>
+    <div style="color:var(--ok);font-weight:bold">正確答案：${txt(t.q, answersOf(t.q).join('、'))}</div>
     ${expHtml(t.q)}</div>`;
 }
 
 function redoWrong() {
   const qs = session.items.filter(t => t.judged && !t.correct).map(t => t.q);
-  session = { subjectId: session.subjectId, mode: 'practice', items: buildItems(qs, 'all'), i: 0, finished: false, shownAt: 0 };
-  if (location.hash.endsWith('/practice')) renderPractice(); else go(`#/s/${session.subjectId}/practice`);
+  const { subjectId, base, back, title } = session;
+  session = newSession({ subjectId, base, back, title, mode: 'practice', items: buildItems(qs, 'all') });
+  if (location.hash.endsWith('/practice')) renderPractice(); else go(base + '/practice');
   window.scrollTo(0, 0);
 }
 
@@ -441,12 +573,19 @@ function renderExam() {
         <input type="checkbox" ${session.onlyWrong ? 'checked' : ''} onchange="session.onlyWrong=this.checked;renderExam()"> 只看錯的題目</label>
     </div>`;
   }
+  let lastSec = null, lastPas = null;
   const qs = items.map((t, idx) => {
     if (finished && session.onlyWrong && t.correct) return '';
+    // 統測：大題開頭放標題；題組的文章只在第一題前面攤開，後面幾題收在卡片裡，不用往回捲
+    const sec = t.q.sec && t.q.sec !== lastSec ? `<h2 class="browse-ch">${esc(t.q.sec)}</h2>` : '';
+    const newPas = t.q.pas && t.q.pas !== lastPas;
+    lastSec = t.q.sec;
+    lastPas = t.q.pas;
     const cls = finished ? (t.correct ? 'done-ok' : 'done-bad') : (session.flagUnanswered && !t.picked.length ? 'unanswered' : '');
-    return `<div class="card exam-q ${cls}" id="eq${idx}">
-      <div class="q-meta"><span>第 ${idx + 1} 題 ${t.multi ? '<b>（複選）</b>' : ''}</span>${t.q.chapter ? `<span>${esc(t.q.chapter)}</span>` : ''}</div>
-      <div class="q-text">${esc(t.q.q)}</div>
+    return `${sec}${newPas ? `<div class="card">${pasHtml(t.q, true, finished)}</div>` : ''}<div class="card exam-q ${cls}" id="eq${idx}">
+      <div class="q-meta"><span>第 ${idx + 1} 題 ${t.multi ? '<b>（複選）</b>' : ''}</span>${t.q.chapter ? `<span>${esc(srcLabel(t.q))}</span>` : ''}</div>
+      ${newPas ? '' : pasHtml(t.q, false, finished)}
+      ${stemHtml(t.q)}
       <div class="opts">${optButtons(t, idx, 'pickExam')}</div>
       ${finished ? feedbackHTML(t) : ''}</div>`;
   }).join('');
@@ -517,7 +656,7 @@ function submitExam() {
 /* ---------- 鍵盤（練習模式） ---------- */
 document.addEventListener('keydown', e => {
   if (!session || session.mode === 'exam' || session.finished || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (!/\/(practice|wrong)$/.test(location.hash) || e.target.closest('button, select, input')) return;
+  if (!/\/(practice|wrong|daily)$/.test(location.hash) || e.target.closest('button, select, input, summary, a')) return;
   const item = session.items[session.i];
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= item.opts.length && !item.judged) pickPractice(session.i, n - 1);
