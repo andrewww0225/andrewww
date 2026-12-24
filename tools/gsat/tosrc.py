@@ -52,7 +52,7 @@ def num(t):  # Word 自動編號
 lines = []
 for b in doc:
     lines += b.split('\\n') if isinstance(b, str) else tbl(b)
-start = next(i for i, l in enumerate(lines) if re.search(r'第壹部分', l))
+start = next((i for i, l in enumerate(lines) if re.search(r'第壹部分', l)), 0)
 out, sec, cur, g, gkey, n, skip, flags = [], '', None, None, None, 0, False, []
 SEC = re.compile(r'^\s*(?:第[壹貳參]部[分份]、?\s*(混合題|非選擇題)?|([一二三四五])、\s*([^（(]+?)\s*[（(](?:占|佔).*)')
 def fill():  # 文意選填、篇章結構：選項寫在文章後面，題目就是文章裡的空格
