@@ -17,14 +17,44 @@ def tbl(t):
     return lines
 
 
+HEAD = re.compile(r'(?:\[b\])?\s*(?:[Ⅰ-Ⅳ]|I{1,3}|IV)[.．]\s*(?:字彙|對話|綜合|閱讀)測驗|(?:\[b\])?[一二]、')
+
+
+def leaves(b):
+    """巢狀表格裡每一格的文字"""
+    for c in (c for r in b['rows'] for c in r):
+        yield [x for x in c['b'] if isinstance(x, str) and x.strip()]
+        for x in c['b']:
+            if not isinstance(x, str):
+                yield from leaves(x)
+
+
 def flat(cell):
-    out = []
+    """一格 → (段落, 巢狀選項表的每一格)"""
+    out, inner, skip = [], [], False
     for b in cell['b']:
         if isinstance(b, str):
+            if HEAD.match(b):  # 大題說明，和題目放在同一格
+                skip = True
+                continue
+            if skip and '▲' not in b and re.fullmatch(r'\s*\[b\].*\[/b\]\s*', b):  # 說明的第二行
+                continue
+            skip = False
             out += b.split('\\n')
         else:
-            out += tbl(b)
-    return [x for x in (l.strip() for l in out) if x and x != 'ˉ']
+            texts = [x for x in leaves(b) if x]
+            if texts and all(re.match(r'\s*\([A-D]\)\s*\S', x[0]) for x in texts):  # 只用來排選項的表格
+                inner += [[l.strip() for l in x] for x in texts]
+            else:
+                out += tbl(b)
+    return [x for x in (l.strip() for l in out) if x and x != 'ˉ'], inner
+
+
+def cells(row):
+    for c in row:
+        lines, inner = flat(c)
+        yield lines
+        yield from inner
 
 
 qs, ps, cur, pas, head = {}, {}, None, None, None
@@ -38,12 +68,12 @@ for b in doc:
             started = False
         continue
     for row in b['rows']:
-        for cell in row:
-            lines = flat(cell)
+        for lines in cells(row):
             if not lines:
                 continue
             j = '\n'.join(lines)
-            box = re.match(r'(\[TXBX [^\]]*\])\s*', j)   # floating note anchored in front of the text
+            j = re.sub(r'^\[NUM \d+ lvl0 #(\d+) %1\.\]\s*', r'\1. ', j)  # 有些題號是 Word 自動編號
+            box = re.match(r'(\[TXBX (?:\[[^\]]*\]|[^\[\]])*\])\s*', j)   # floating note anchored in front of the text
             if box:
                 j = j[box.end():] + '\n' + box.group(1)
             m = re.match(r'(?:\[b\])?▲', j) or re.search(r'▲', j)

@@ -212,7 +212,7 @@ select {
 .q-text.long { font-weight: normal; }
 .q-text u, .pas u, .opt u { text-underline-offset: .2em; }
 .uu { text-decoration-style: double; }
-.bl { border-bottom: 1.5px solid currentColor; padding: 0 .3em; }
+.bl { border-bottom: 1.5px solid currentColor; padding: 0 .3em; white-space: pre; }  /* pre：空格放不下就整個換行，不會凸出卡片 */
 .lb { color: var(--accent); }
 .pas { margin: 0 0 14px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); font-weight: normal; }
 .pas summary { cursor: pointer; padding: 10px 0; color: var(--accent); font-weight: bold; }

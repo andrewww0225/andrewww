@@ -31,21 +31,21 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
 
 ## 二技統測
 
-- 考試日 2027-04-25，共同類，只有國文、英文。現在有 115、114 學年度，共 200 題。
+- 考試日 2027-04-25，共同類，只有國文、英文。現在有 115～110 學年度，共 600 題。
 - 資料檔可以直接改（一題一段，多行文字用反引號）。和一般題庫不同的欄位：
   - `zone: "tongce"`：首頁收在同一張卡片，題目代號用「卷名#題號」，改錯字不會弄丟錯題紀錄。
   - `rich: true`：文字可以用標記：`[u]`、`[uu]`、`[b]`、`[i]`、`____`、`__①__`、`[img:檔名 寬x高]`、`|` 開頭的表格，說明在 `app.js` 的 `rich()`。
   - `passages` 和題目的 `g`：同一篇文章的題組，會綁在一起照順序出。`title`、`tr`（翻譯或大意）作答後才顯示。
-  - `sec`：大題。模擬考照整份考卷的比例，從各大題出題。
+  - `sec`：大題。模擬考照考卷的比例，從各大題出題；只選一個學年度時，50 題就是那一份考卷。
   - `needExp: true`：沒有 `exp` 的題目不會出現。`key` 是官方標準答案，檢查工具拿來核對 `ans`。
 - 詳解由 Claude 寫，頁面要保留「詳解由 Claude 撰寫，答案以統測中心公布為準」。選項順序會打亂，所以詳解要寫選項內容，不能寫 A、B、C、D。
 - 不接 LoL 懲罰（不碰 `fitness/`、`jj.json`）。
 - 補其他年份（每支程式開頭有用法，都用 `py -I` 跑，工作檔放暫存資料夾，不進 repo）：
   1. 先問 Andrew 能不能下載，再從 `https://web1.tcte.edu.tw/EXAM/<學年>_2y/` 抓試題 docx、pdf 和標準答案 pdf。
   2. `tools/tongce/` 依序跑 `docx2json.py`、`parse.py`、`tosrc.py`，再對照頁面圖片補底線、表格、附圖。
-  3. 寫 `keys.json`，跑 `check_src.py` 和官方 PDF 核對。
+  3. 寫 `keys.json`，跑 `check_src.py` 和官方 PDF 核對。它說答案對不上時，先看答案 PDF 的圖片，有時只是文字抽錯位置。
   4. 請沒看過答案的獨立代理先作答，和官方答案比對；再寫詳解，另外找獨立代理審。字音、字形、成語查教育部辭典。
-  5. `build.py` 產生資料檔，加進 `data/subjects.js`，跑 `check-bank.ps1`。
+  5. `build.py` 產生資料檔（印出的大題範圍要和考卷上寫的一樣），加進 `data/subjects.js`，跑 `check-bank.ps1`。
 
 ## 工具（tools/，`.ps1` 用 Windows PowerShell 5.1 跑；`tongce/` 的 Python 用 `py -I` 跑）
 

@@ -8,6 +8,7 @@ import json, re, subprocess, sys, unicodedata
 sys.stdout.reconfigure(encoding='utf-8')
 WORK = sys.argv[1]
 keys = json.load(open(WORK + '/keys.json', encoding='utf-8'))
+VARIANT = str.maketrans('内繋宫圏奥鐡羮巿\u00a0', '內繫宮圈奧鐵羹市 ')  # 和 tosrc.py 一樣
 
 
 def pdf(name, *opt):
@@ -15,9 +16,9 @@ def pdf(name, *opt):
 
 
 def norm(t):
-    t = re.sub(r'\[/?(?:u|uu|b|i)\]', '', unicodedata.normalize('NFKC', t))
+    t = re.sub(r'\[/?(?:u|uu|b|i)\]', '', unicodedata.normalize('NFKC', t).translate(VARIANT))
     t = re.sub(r"[‘’'′＇]", "'", re.sub(r'[“”"]', '"', t))
-    t = re.sub(r'[•‧·・．]', '.', re.sub(r'[‐‑‒–—−─-]', '-', t))
+    t = re.sub(r'[•‧·・．]', '.', re.sub(r'[‐‑‒–—−─-]+', '-', t))
     return re.sub(r'[\s\u3000\u200b_]+', '', t)
 
 

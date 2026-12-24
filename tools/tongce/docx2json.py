@@ -86,6 +86,8 @@ def drawing(c):
         s += '[IMG %s]' % os.path.basename(rels.get(b.get(R + 'embed'), '?'))
     for b in c.iter(V + 'imagedata'):
         s += '[IMG %s]' % os.path.basename(rels.get(b.get(R + 'id'), '?'))
+    for b in c.iter('{http://schemas.openxmlformats.org/drawingml/2006/chart}chart'):  # Word 圖表沒有圖檔，要從 PDF 裁
+        s += '[IMG chart]'
     for tx in c.iter(W + 'txbxContent'):
         s += '[TXBX ' + ' / '.join(para(p) for p in tx.iter(W + 'p')) + ']'
     return s

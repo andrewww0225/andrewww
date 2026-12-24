@@ -14,11 +14,17 @@ sys.stdout.reconfigure(encoding='utf-8')
 WORK = sys.argv[1]
 QUIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'quiz')
 SUBJECT = {
-    'c': {'id': 'tongce-c', 'name': '統測國文', 'tr': '白話翻譯', 'secs': [(1, 18, '單題'), (19, 50, '題組')], 'labels': ['【理由】', '【其他選項】']},
-    'e': {'id': 'tongce-e', 'name': '統測英文', 'tr': '文章中文大意',
-          'secs': [(1, 15, '字彙測驗'), (16, 25, '對話測驗'), (26, 37, '綜合測驗'), (38, 50, '閱讀測驗')],
-          'labels': ['【題意】', '【理由】', '【其他選項】']},
+    'c': {'id': 'tongce-c', 'name': '統測國文', 'tr': '白話翻譯', 'labels': ['【理由】', '【其他選項】']},
+    'e': {'id': 'tongce-e', 'name': '統測英文', 'tr': '文章中文大意', 'labels': ['【題意】', '【理由】', '【其他選項】']},
 }
+
+
+def section(sub, n, g, stem):  # 大題。每年的題號範圍不同，所以看題目的樣子判斷；產生後會印出範圍，要和考卷上寫的一樣
+    if sub == 'c':
+        return '題組' if g else '單題'
+    if not g:
+        return '字彙測驗' if n <= 15 else '對話測驗'
+    return '閱讀測驗' if stem else '綜合測驗'  # 克漏字沒有題目文字
 
 
 def blocks(path):
@@ -61,6 +67,7 @@ for paper in sys.argv[2:]:
     key = keys[paper]
     bad = []
     pas = []
+    secs = []
     for k in [k for k in src if k[0] == 'p']:
         head, _, tr = exp[k]['text'].partition('\n')
         if not head.startswith('T: '):
@@ -76,12 +83,15 @@ for paper in sys.argv[2:]:
         inside = [k[1:] for k in src if k[0] == 'p' and int(k[1:].split('-')[0]) <= n <= int(k[1:].split('-')[1])]
         if len(opts) != 4 or inside != ([g] if g else []):
             bad.append(f'第 {n} 題選項或文章不對：{len(opts)} {g} {inside}')
+        sec = section(paper[3], n, g, stem)
+        if not secs or secs[-1][0] != sec:
+            secs.append([sec, n, n])
+        secs[-1][2] = n
         if not stem:  # 克漏字沒有題目文字，寫成「空格 ①」
             stem = '空格 ' + '①②③④⑤'[n - int(g.split('-')[0])]
         e = exp.get(f'q{n}', {'text': ''})['text']
         if not all(x in e for x in sub['labels']):
             bad.append(f'第 {n} 題詳解少了 {sub["labels"]} 其中一項')
-        sec = next(name for a, z, name in sub['secs'] if a <= n <= z)
         qs.append(f'    // {n}\n    {{sec: "{sec}", ' + (f'g: "{g}", ' if g else '') + f'q: {js(stem)},\n     opts: [{", ".join(js(o) for o in opts)}], ans: "{key[n - 1]}",\n     exp: {js(e)}}}')
     if bad or len(key) != 50:
         sys.exit('\n'.join([paper] + bad))
@@ -102,4 +112,4 @@ QUIZ.register({{
 '''
     path = os.path.join(QUIZ, 'data', f"{sub['id']}-{year}.js")
     open(path, 'w', encoding='utf-8', newline='\n').write(out)
-    print(paper, '->', os.path.basename(path), os.path.getsize(path) // 1024, 'KB', len(pas), '篇文章')
+    print(paper, '->', os.path.basename(path), os.path.getsize(path) // 1024, 'KB', len(pas), '篇文章', '、'.join(f'{name} {a}-{z}' for name, a, z in secs))
