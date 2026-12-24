@@ -16,7 +16,7 @@ const ZONES = {
   },
   gsat: {
     id: 'gsat', name: '學測', subjects: [['gsat-c', '國綜'], ['gsat-e', '英文'], ['gsat-ma', '數學A'], ['gsat-mb', '數學B'], ['gsat-s', '社會'], ['gsat-n', '自然']],
-    bySection: true, multiName: '多選', solText: ['看參考答案', '寫'],
+    alone: true, bySection: true, multiName: '多選', solText: ['看參考答案', '寫'],
     note: '詳解由 Claude 撰寫，答案以大考中心公布為準。',
     source: () => `題目和答案出自大學入學考試中心 ${[...new Set(zoneSubjects(ZONES.gsat).flatMap(([id]) => subjects[id].chapters.map(c => c.name.split(' ')[0])))].join('、')} 學年度學科能力測驗。`,
     text: {
@@ -193,7 +193,7 @@ function renderZone(z, mode) {
   document.title = z.name + '｜土豆集散地';
   const list = zoneSubjects(z), left = z.examDay ? (Date.parse(z.examDay) - Date.parse(dayStr())) / 864e5 : 0;
   $app.innerHTML = `
-    <div class="topbar"><button class="link-btn" onclick="go('#/')">‹ 所有科目</button></div>
+    ${z.alone ? '' : `<div class="topbar"><button class="link-btn" onclick="go('#/')">‹ 所有科目</button></div>`}
     <h1>${z.name}</h1>
     ${z.examDay ? `<p class="muted" style="margin-top:0">考試日 ${z.examDay}${left > 0 ? `，還有 ${left} 天` : ''}</p>` : ''}
     ${z.size ? dailyCard(z, list) : ''}
