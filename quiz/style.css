@@ -246,3 +246,15 @@ math { font-size: 1.1em; font-family: 'Cambria Math', 'STIX Two Math', 'Latin Mo
 .btn.mark { flex: 1; }
 .btn.mark.ok { background: var(--ok); }
 .btn.mark.bad { background: var(--bad); }
+
+/* 選填題：要填的格子和按鍵 */
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ansbox { padding: .1em .35em; margin: 0 .1em; border: 1px solid var(--accent); border-radius: 1em; font-size: .8em; color: var(--accent); }
+.slot { min-width: 52px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 1.25em; font-weight: bold; }
+.slot small { display: block; font-size: .55em; font-weight: normal; color: var(--muted); }
+.slot.now { border-color: var(--accent); }
+.slot.right { border-color: var(--ok); background: var(--ok-soft); }
+.slot.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 420px; }
+.pad button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.pad button:active { background: var(--accent-soft); }

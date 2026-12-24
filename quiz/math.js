@@ -2,12 +2,12 @@
 // 只認得下面列出的寫法（夠轉學考用）；遇到不認得的指令會丟錯，tools/check-bank.ps1 會列出來
 const MATH_SYM = { // 指令: [標籤, 字元]
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', omega: 'ω',
-  Delta: 'Δ', Pi: 'Π', Sigma: 'Σ', infty: '∞', ell: 'ℓ', emptyset: '∅'
+  Gamma: 'Γ', Delta: 'Δ', Pi: 'Π', Sigma: 'Σ', Omega: 'Ω', infty: '∞', ell: 'ℓ', emptyset: '∅', angle: '∠', triangle: '△', degree: '°'
 };
 const MATH_OP = {
   cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', equiv: '≡', sim: '∼',
   to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒', iff: '⇔', uparrow: '↑', downarrow: '↓', in: '∈', cup: '∪', cap: '∩', subset: '⊂', partial: '∂', nabla: '∇',
-  ldots: '…', dots: '…', cdots: '⋯', mid: '|', perp: '⊥', forall: '∀', exists: '∃', because: '∵', therefore: '∴', circ: '∘'
+  ldots: '…', dots: '…', cdots: '⋯', mid: '|', perp: '⊥', forall: '∀', exists: '∃', parallel: '∥', cong: '≅', notin: '∉', because: '∵', therefore: '∴', circ: '∘'
 };
 const MATH_BIG = { int: '∫', iint: '∬', iiint: '∭', oint: '∮', sum: '∑', prod: '∏' };
 const MATH_FN = ['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'ln', 'log', 'exp', 'lim', 'max', 'min'];
@@ -112,6 +112,8 @@ function mathHtml(src, block) {
       case 'overline': return { type: 'ord', html: `<mover>${group()}<mo stretchy="true">‾</mo></mover>` };
       case 'bar': return { type: 'ord', html: `<mover accent="true">${group()}<mo stretchy="false">¯</mo></mover>` };
       case 'vec': return { type: 'ord', html: `<mover accent="true">${group()}<mo stretchy="false">→</mo></mover>` };
+      case 'overrightarrow': return { type: 'ord', html: `<mover accent="true">${group()}<mo stretchy="true">→</mo></mover>` };
+      case 'ans': return { type: 'ord', html: `<mtext class="ansbox">${esc(rawGroup())}</mtext>` }; // 選填題要填的格子：\ans{13-1}
       case 'left': {
         const open = fence(toks[p++]), inner = list(['\\right']);
         p++;

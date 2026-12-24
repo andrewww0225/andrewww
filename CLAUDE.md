@@ -15,21 +15,22 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
 | `style.css` | 全部樣式（含深色模式） |
 | `app.js` | 題庫註冊 `QUIZ.register`、路由、首頁／科目頁／練習／模擬考／錯題本／瀏覽題庫、`expHtml()` 解析 |
 | `eggs.js` | 彩蛋：隨機冒圖、音效 `EGG_SOUNDS`、音量、各圖比例面板 |
-| `zones.js` | 考試專區（二技統測、大轉）：設定都在開頭的 `ZONES`，加上入口頁、每日題目、錯題 1／3／7／14 天再出現 |
+| `zones.js` | 考試專區（二技統測、學測、大轉）：設定都在開頭的 `ZONES`，加上入口頁、每日題目、錯題 1／3／7／14 天再出現（學測沒有每日和再出現） |
 | `math.js` | `mathHtml()`：把 LaTeX 的一小部分轉成瀏覽器內建的數學式（MathML），沒有外部套件 |
 | `data/subjects.js` | 科目清單，順序＝首頁順序 |
 | `data/<科目>-ch<N>.js` | 一章一檔：`QUIZ.register({group, groupName, id, name, slides?, questions:[{q, opts, ans:"B", exp?}]})`，題目照課本原題號排 |
 | `data/tongce-<c 國文｜e 英文>-<學年>.js` | 二技統測考古題，一年一檔，格式見下面「二技統測」 |
 | `data/dz-<calc 微積分｜econ 經濟學>-<ntu 台大｜tcus 臺綜大｜ust 台聯大>-<學年>.js` | 大轉考古題，一份考卷一檔，格式見下面「大轉」 |
-| `img/tongce/`、`img/dazhuan/` | 統測、大轉的題目附圖（檔名 `dz-` 開頭的放 `img/dazhuan/`） |
+| `data/gsat-<科目>-<學年>.js` | 學測考古題，一份考卷一檔，格式見下面「學測」 |
+| `img/tongce/`、`img/gsat/`、`img/dazhuan/` | 統測、學測、大轉的題目附圖（檔名 `gsat-`、`dz-` 開頭的放各自的資料夾） |
 | `data/mat.js` | 彩蛋圖片清單（靜態網站讀不到資料夾，新增圖片要加在這） |
 | `data/essays.js` | 簡答題重點 `QUIZ_ESSAYS[科目id] = [{q, a(HTML), src}]`；有資料的科目才會在科目頁出現入口（`#/s/<科目>/essay`）。答案只照課本照片寫，不從選擇題推 |
 | `data/guesses.js` | Claude 推測之申論題 `QUIZ_GUESSES[科目id] = [{ch, q, a(HTML), src, star?}]`，入口 `#/s/<科目>/guess`，和簡答題共用 `renderEssay()`；只照課本照片寫 |
 | `mat/` | 彩蛋圖片與音效 |
 | `slides/<id>/p<N>.jpg` | 投影片頁圖；資料檔有 `slides` 時，exp 裡的「投影片 p16、p2～3」會顯示對應圖片 |
 
-- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`；專區是 `#/z/<tongce｜dazhuan>`、`#/z/<專區>/daily`。
-- 都存在 localStorage，手機和電腦不會同步：設定 `quiz:prefs`、錯題本 `quiz:wrong:<科目>`、專區每日進度 `quiz:daily:<專區>`。
+- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`；專區是 `#/z/<tongce｜gsat｜dazhuan>`、`#/z/<專區>/daily`（學測沒有 daily）。
+- 都存在 localStorage，手機和電腦不會同步：設定 `quiz:prefs`、錯題本 `quiz:wrong:<科目>`、專區每日進度 `quiz:daily:<專區>`（學測沒有）。
 
 ## 二技統測
 
@@ -49,6 +50,21 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
   4. 請沒看過答案的獨立代理先作答，和官方答案比對；再寫詳解，另外找獨立代理審。字音、字形、成語查教育部辭典。
   5. `build.py` 產生資料檔（印出的大題範圍要和考卷上寫的一樣），加進 `data/subjects.js`，跑 `check-bank.ps1`。
 
+## 學測
+
+- 大考中心公布的試題、答案、評分原則，從 115 學年度往前做到 90 學年度（Andrew 12/24 指定）。做到哪一年看 `data/subjects.js`。
+- 一般題庫，跟財務規劃、物流一樣（Andrew 12/24 決定）：練習、模擬考、錯題本、全部題目。`ZONES.gsat` 沒有 `size`，所以沒有每日題目，寫錯的也不會隔幾天再出現。沒有考試倒數。不接 LoL 懲罰。
+- 科目代號：`c` 國文（111 起叫國綜）、`e` 英文、`ma` 數學A、`mb` 數學B、`m` 數學（110 以前不分 A、B）、`s` 社會、`n` 自然。
+- 資料檔由 `tools/gsat/build.py` 產生，要改就改原始文字再重跑；只改錯字可以直接改資料檔。欄位和統測一樣，另外有：
+  - `ans: "BDE"` 是多選，要全對才算對。答案只有一個的多選題加 `multi: true`。
+  - `fill: "-63"` 是選填題，一格一個數字或符號，題目裡用 `\ans{13-1}` 標格子。
+  - `sol` 是非選擇題，照大考中心評分原則，自己寫完看答案再按對或錯；模擬考不出。
+  - 文章的 `bank`：文意選填、篇章結構整組共用的選項。`keep: true`：選項不打亂（選項是圖的時候）。
+  - `no` 加 `sec`：另外編號的大題（中譯英）。`n`：前面有題目沒收時的原題號。`skip`：沒收的題號。
+- 沒收：國寫、英文作文（沒辦法自己對答案）。英文混合題第 47、48 題共用一句說明，拆成兩題，說明文字略改。
+- 詳解由 Claude 寫，頁面要保留「詳解由 Claude 撰寫，答案以大考中心公布為準」。詳解寫選項內容，不寫 A、B、C、D。
+- 每份考卷都要：照頁面圖校對題目、請沒看過答案的代理作答並和官方答案比對、請沒參與的代理審詳解，再跑 `check-bank.ps1`。
+
 ## 大轉
 
 - 台大、臺綜大、台聯大 113～115 學年度轉學考：微積分 110 題、經濟學 208 題。每日預設微積分 3 題、經濟學 5 題。
@@ -63,12 +79,13 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
 - 不接 LoL 懲罰。
 - 行內數學式不會換行，超過手機寬度就改成 `$$…$$` 或拆成幾行。`math.js` 不認得的指令會顯示成原始文字，檢查工具會報錯。
 
-## 工具（tools/，`.ps1` 用 Windows PowerShell 5.1 跑；`tongce/` 的 Python 用 `py -I` 跑）
+## 工具（tools/，`.ps1` 用 Windows PowerShell 5.1 跑；`tongce/`、`gsat/` 的 Python 用 `py -I` 跑）
 
 - 檢查題庫：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-bank.ps1`
   - 用無頭 Edge 跑 `tools/check.html`（直接用網站的程式）。
   - 印出各章題數、答案分布、格式錯誤、重複題、缺少的投影片圖。
   - 統測題庫另外查：缺詳解、答案和官方 `key` 不同、詳解寫到選項字母、題組編號、標記沒成對、缺附圖。
+  - 學測題庫另外查：缺題、缺詳解、答案和官方 `key` 不同、詳解寫到選項字母、題組編號、數學式、標記、附圖。
   - 大轉題庫另外查：缺詳解、章節不在清單、數學式轉不出來、詳解寫到選項字母、標記沒成對、缺附圖。
   - 新增或修改題庫後先跑這個，不用開瀏覽器。
   - 要用 PowerShell 工具跑（先設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`）；從 Bash 呼叫會印「Could not read report」。

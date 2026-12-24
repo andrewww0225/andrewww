@@ -1,9 +1,10 @@
-/* ---------- 考試專區（二技統測、大轉）：入口頁、每日題目、寫錯的隔幾天再出現 ---------- */
+/* ---------- 考試專區（二技統測、學測、大轉）：入口頁、每日題目、寫錯的隔幾天再出現 ---------- */
 // 題庫檔寫 zone: "tongce" 就歸到那一區，首頁每一區只有一張卡片。各區的進度分開存在 quiz:daily:區名
+// 沒有寫 size 的區（學測）是一般題庫，跟財務規劃、物流一樣：沒有每日題目，寫錯的只進錯題本，不會隔幾天再出現
 const ZONES = {
   tongce: {
     id: 'tongce', name: '二技統測', subjects: [['tongce-c', '國文'], ['tongce-e', '英文']], size: { 'tongce-c': 5, 'tongce-e': 5 },
-    examDay: '2027-04-25', bySection: true, // 模擬考照考卷各大題的比例出題
+    examDay: '2027-04-25', paper: 50, bySection: true, // paper：一份考卷幾題；bySection： 模擬考照考卷各大題的比例出題
     note: '詳解由 Claude 撰寫，答案以統測中心公布為準。',
     source: () => `題目和答案出自技專校院入學測驗中心 ${subjects['tongce-c'].chapters.map(c => c.name.split(' ')[0]).join('、')} 學年度二技統測共同科目。`,
     text: {
@@ -11,6 +12,18 @@ const ZONES = {
       browse: n => `照學年度和原題號列出全部 ${n} 題、答案和詳解，不計分。`,
       practice: '一次一題，選完馬上看對錯和詳解。同一篇文章的題目會接著出。',
       exam: '全部寫完再交卷，交卷後一次批改、看詳解。各大題的題數照真正的考卷比例。'
+    }
+  },
+  gsat: {
+    id: 'gsat', name: '學測', subjects: [['gsat-c', '國綜'], ['gsat-e', '英文'], ['gsat-ma', '數學A'], ['gsat-mb', '數學B'], ['gsat-s', '社會'], ['gsat-n', '自然']],
+    bySection: true, multiName: '多選', solText: ['看參考答案', '寫'],
+    note: '詳解由 Claude 撰寫，答案以大考中心公布為準。',
+    source: () => `題目和答案出自大學入學考試中心 ${[...new Set(zoneSubjects(ZONES.gsat).flatMap(([id]) => subjects[id].chapters.map(c => c.name.split(' ')[0])))].join('、')} 學年度學科能力測驗。`,
+    text: {
+      unit: '個學年度', filter: '學年度', filterHint: '點學年度可以只刷那幾年（可以多選），點「全部」就是所有年份。',
+      browse: n => `照學年度和原題號列出全部 ${n} 題、答案和詳解，不計分。`,
+      practice: '一次一題。選擇題和選填題寫完馬上看對錯和詳解；非選擇題先自己寫，再看參考答案，自己按對或錯。同一篇文章的題目會接著出。',
+      exam: '全部寫完再交卷，交卷後一次批改、看詳解。照考卷的大題順序和比例出題，只選一個學年度就能考整份；非選擇題不出，多選題要全對才算對。'
     }
   },
   dazhuan: {
@@ -57,7 +70,9 @@ const learnedChapters = (z, id) => z.chapters ? z.chapters[id].slice(0, z.chapte
 
 // 專區題目每答一題都會呼叫（練習、模擬考、錯題本、每日都算）
 function zoneMark(q, ok) {
-  const z = ZONES[subjects[q.sid].zone], st = getDaily(z), due = st.due[q.key];
+  const z = ZONES[subjects[q.sid].zone];
+  if (!z.size) return;
+  const st = getDaily(z), due = st.due[q.key];
   st.seen[q.key] = dayStr();
   if (!ok) st.due[q.key] = { n: 0, d: dayStr(DUE_STEPS[0]) };
   else if (due && due.d <= dayStr()) { // 還沒到期就寫對的不動，時間到還是會再出現
@@ -137,35 +152,21 @@ function setDailyPref(zid, name, id, value) {
 
 /* ---------- 畫面 ---------- */
 function zoneCard(z) {
-  const t = liveToday(z, getDaily(z).today), list = zoneSubjects(z);
-  const total = t ? t.keys.length : list.reduce((s, [id]) => s + dailySize(z, id), 0);
+  const t = z.size && liveToday(z, getDaily(z).today), list = zoneSubjects(z);
+  const total = t ? t.keys.length : z.size ? list.reduce((s, [id]) => s + dailySize(z, id), 0) : 0;
   const w = list.reduce((s, [id]) => s + wrongCount(id), 0);
   return `<button class="card subject" onclick="go('${zoneHash(z)}')">
       <div><div class="name">${z.name}</div>
-      <div class="muted">${list.map(([, name]) => name).join('、')}・今日 ${t ? Object.keys(t.ans).length : 0} / ${total} 題${w ? `<span class="pill">錯題 ${w}</span>` : ''}</div></div>
+      <div class="muted">${list.map(([, name]) => name).join('、')}・${z.size ? `今日 ${t ? Object.keys(t.ans).length : 0} / ${total} 題` : list.reduce((s, [id]) => s + subjects[id].questions.length, 0) + ' 題'}${w ? `<span class="pill">錯題 ${w}</span>` : ''}</div></div>
       <span class="arrow">›</span></button>`;
 }
-function renderZone(z, mode) {
-  const base = zoneHash(z);
-  if (mode === 'daily') {
-    if (!session || session.mode !== 'daily' || session.base !== base) startDaily(z);
-    return session.items.length ? renderPractice() : location.replace(base);
-  }
-  if (mode && session && session.base === base && session.mode === mode) return renderPractice(); // 再練這次錯的
-  if (mode) return location.replace(base);
-  session = null;
-  document.title = z.name + '｜土豆集散地';
-  const list = zoneSubjects(z), t = dailyToday(z), total = t.keys.length, done = Object.values(t.ans);
+function dailyCard(z, list) { // 入口頁的「今日 N 題」
+  const base = zoneHash(z), t = dailyToday(z), total = t.keys.length, done = Object.values(t.ans);
   const count = id => t.keys.filter(k => k.startsWith(id + '-')).length;
-  const left = z.examDay ? (Date.parse(z.examDay) - Date.parse(dayStr())) / 864e5 : 0;
   const label = !total ? '今天沒有題目' : allDone(t) ? '看今天的結果' : done.length ? `接著寫（還有 ${total - done.length} 題）` : `開始今日 ${total} 題`;
   const pick = (name, id, opts) => `<select onchange="setDailyPref('${z.id}', '${name}', '${id}', this.value)">${opts.map(([v, text, on]) =>
     `<option value="${v}" ${on ? 'selected' : ''}>${text}</option>`).join('')}</select>`;
-  $app.innerHTML = `
-    <div class="topbar"><button class="link-btn" onclick="go('#/')">‹ 所有科目</button></div>
-    <h1>${z.name}</h1>
-    ${z.examDay ? `<p class="muted" style="margin-top:0">考試日 ${z.examDay}${left > 0 ? `，還有 ${left} 天` : ''}</p>` : ''}
-    <div class="card mode">
+  return `<div class="card mode">
       <h2>今日 ${total} 題 ${allDone(t) ? `<span class="pill good">寫完了・答對 ${done.filter(a => a.ok).length} 題</span>` : ''}</h2>
       <p class="muted">${list.map(([id, name]) => `${name} ${count(id)} 題`).join('、')}${t.review.length ? `，其中 ${t.review.length} 題是之前寫錯的` : ''}。</p>
       <div class="progress"><div style="width:${total ? done.length / total * 100 : 0}%"></div></div>
@@ -178,7 +179,24 @@ function renderZone(z, mode) {
       ${done.length && (z.chapters ? t.set !== dailySet(z) : list.some(([id]) => count(id) !== dailySize(z, id)))
         ? `<p class="muted">今天已經開始寫了，新的${z.chapters ? '設定' : '題數'}明天生效。</p>` : ''}
       <p class="muted" style="margin:0">${z.chapters ? '新題只出到學到的那一章。' : ''}寫錯的題目隔 ${DUE_STEPS[0]} 天會再出現；寫對之後，再隔 ${DUE_STEPS.slice(1).join('、')} 天各出現一次。在練習、模擬考寫錯的也算。</p>
-    </div>
+    </div>`;
+}
+function renderZone(z, mode) {
+  const base = zoneHash(z);
+  if (mode === 'daily' && z.size) {
+    if (!session || session.mode !== 'daily' || session.base !== base) startDaily(z);
+    return session.items.length ? renderPractice() : location.replace(base);
+  }
+  if (mode && session && session.base === base && session.mode === mode) return renderPractice(); // 再練這次錯的
+  if (mode) return location.replace(base);
+  session = null;
+  document.title = z.name + '｜土豆集散地';
+  const list = zoneSubjects(z), left = z.examDay ? (Date.parse(z.examDay) - Date.parse(dayStr())) / 864e5 : 0;
+  $app.innerHTML = `
+    <div class="topbar"><button class="link-btn" onclick="go('#/')">‹ 所有科目</button></div>
+    <h1>${z.name}</h1>
+    ${z.examDay ? `<p class="muted" style="margin-top:0">考試日 ${z.examDay}${left > 0 ? `，還有 ${left} 天` : ''}</p>` : ''}
+    ${z.size ? dailyCard(z, list) : ''}
     ${list.map(([id, name]) => {
       const w = wrongCount(id), exam = subjects[id].questions.some(q => q.sol === undefined);
       return `<button class="card subject" onclick="go('#/s/${id}')">
@@ -187,5 +205,5 @@ function renderZone(z, mode) {
       <span class="arrow">›</span></button>`;
     }).join('')}
     <p class="muted">${esc(z.source() + z.note)}</p>
-    <p class="muted">⚠️ 每日進度和錯題記錄存在這台裝置的瀏覽器裡：手機和電腦各自分開，換瀏覽器、用無痕模式或清除瀏覽資料都會不見。</p>`;
+    <p class="muted">⚠️ ${z.size ? '每日進度和' : ''}錯題記錄存在這台裝置的瀏覽器裡：手機和電腦各自分開，換瀏覽器、用無痕模式或清除瀏覽資料都會不見。</p>`;
 }

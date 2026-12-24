@@ -1,4 +1,4 @@
-// 科目清單：每個科目是 data/ 裡的一個檔案，這裡列檔名（不含 .js），順序就是首頁的順序（tongce- 開頭的收在「二技統測」、dz- 開頭的收在「大轉」，各一張卡片）
+// 科目清單：每個科目是 data/ 裡的一個檔案，這裡列檔名（不含 .js），順序就是首頁的順序（tongce- 開頭的收在「二技統測」、gsat- 開頭的收在「學測」、dz- 開頭的收在「大轉」，各一張卡片）
 window.QUIZ_SUBJECTS = [
   "tongce-c-115",
   "tongce-c-114",
@@ -12,6 +12,12 @@ window.QUIZ_SUBJECTS = [
   "tongce-e-112",
   "tongce-e-111",
   "tongce-e-110",
+  "gsat-c-115",
+  "gsat-c-114",
+  "gsat-c-113",
+  "gsat-e-115",
+  "gsat-e-114",
+  "gsat-e-113",
   "dz-calc-ntu-115",
   "dz-calc-ntu-114",
   "dz-calc-ntu-113",

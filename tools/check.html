@@ -27,7 +27,7 @@
   const LETTER = /[（(][A-D][)）]|選項\s*[A-D](?![A-Za-z])|(?<![A-Za-z])[A-D]\s*選項|答案[是為選：:\s]*[A-D](?![A-Za-z])/;
   // 標記要成對，畫面上不能留下沒轉換的標記
   const checkMarks = (q, n, raw) => {
-    for (const t of ['u', 'uu', 'b', 'i']) if (raw.split(`[${t}]`).length !== raw.split(`[/${t}]`).length) err(`${n}的 [${t}] 沒有成對`);
+    for (const t of ['u', 'uu', 'b', 'i', 'sup', 'sub']) if (raw.split(`[${t}]`).length !== raw.split(`[/${t}]`).length) err(`${n}的 [${t}] 沒有成對`);
     const left = shown(q).replace(/<math[\s\S]*?<\/math>/g, '').replace(/<[^>]*>/g, '').match(/\[\/?[a-z]+[^\]]*\]|__|(^|\n)\|/);
     if (left) err(`${n}有沒轉換的標記「${left[0].trim()}」`);
   };
@@ -60,6 +60,27 @@
       checkMarks(q, n, [q.q, ...q.opts, q.exp, q.sol || ''].join('\n'));
     });
   };
+  // 學測題庫：題號要齊全、答案要和官方 key 一樣；非選擇題（sol）的 key 是 ／，選填題（fill）的 key 是整串數字
+  const LETTER_L = new RegExp(LETTER.source.replace(/A-D/g, 'A-L'));
+  const checkGsat = s => {
+    s.noExp.forEach(n => err(`檔案裡第 ${n} 個題目沒有詳解（網站不會出這題）`));
+    const nums = s.questions.filter(q => !q.no).map(q => q.num), all = [...nums, ...(s.skip || [])].sort((a, b) => a - b);
+    if (s.total === s.questions.length && all.join() !== s.key.map((k, i) => i + 1).join()) err(`題號不齊：官方答案有 ${s.key.length} 題，檔案裡是 ${all.join('、')}`);
+    const groupOf = n => Object.keys(s.passages || {}).find(g => n >= +g.split('-')[0] && n <= +g.split('-')[1]);
+    s.questions.forEach(q => {
+      const n = examNo(q), official = s.key[q.num - 1], html = shown(q), choice = q.sol === undefined && q.fill === undefined;
+      if (q.no) { if (q.sol === undefined) err(`${n}另外編號（no），但沒有 sol`); }
+      else if (q.sol !== undefined ? official !== '／' : (q.fill ?? q.ans) !== official) err(`${n}的答案寫 ${q.sol !== undefined ? '非選擇題' : q.fill ?? q.ans}，官方答案是 ${official}`);
+      if (choice && (q.opts.length < 2 || [...q.ans].some(c => LETTERS.indexOf(c) >= q.opts.length))) err(`${n}的選項不足`);
+      if (choice && /多選/.test(q.sec + q.q) && !Array.isArray(q.a)) err(`${n}是多選題，但沒有標成多選`);
+      if (!q.no && q.g !== groupOf(q.num)) err(`${n}的題組寫 ${q.g || '（無）'}，照題號應該是 ${groupOf(q.num) || '（無）'}`);
+      const broken = html.match(/<code class="math-bad">(.*?)<\/code>/);
+      if (broken) err(`${n}的數學式轉不出來：${broken[1]}`);
+      const letter = choice && (q.exp + (q.pas && q.pas.tr || '')).match(LETTER_L);
+      if (letter) err(`${n}的詳解提到選項字母「${letter[0]}」`);
+      checkMarks(q, n, [q.q, ...q.opts, q.exp, q.sol || '', q.pas ? q.pas.text + (q.pas.tr || '') : ''].join('\n'));
+    });
+  };
   for (const id of window.QUIZ_SUBJECTS || []) {
     const before = files.length;
     if (!await load('../quiz/data/' + id + '.js')) { out.push(`ERROR data/${id}.js 載入失敗或不存在`); problems++; continue; }
@@ -67,10 +88,11 @@
     if (!s) { out.push(`ERROR data/${id}.js 沒有呼叫 QUIZ.register（語法錯誤？）`); problems++; continue; }
     if (s.id !== id) err(`檔名 ${id} 和 id "${s.id}" 不一致`);
     const dist = {}, seen = {};
-    s.questions.forEach(q => { const k = q.sol !== undefined ? '自評' : q.tf !== undefined ? (q.tf ? '對' : '錯') : q.ans; dist[k] = (dist[k] || 0) + 1; });
+    s.questions.forEach(q => { const k = q.sol !== undefined ? '自評' : q.tf !== undefined ? (q.tf ? '對' : '錯') : q.fill !== undefined ? '選填' : Array.isArray(q.a) ? '多選' : q.ans; dist[k] = (dist[k] || 0) + 1; });
     out.push(`${id.padEnd(16)} ${String(s.questions.length).padStart(3)} 題  答案分布 ${Object.keys(dist).sort().map(k => k + '=' + dist[k]).join(' ')}`);
     s.issues.forEach(err);
     if (s.zone === 'dazhuan') checkDazhuan(s);
+    else if (s.zone === 'gsat') checkGsat(s);
     else if (s.needExp) checkExam(s);
     s.questions.forEach(q => {
       if (seen[q.key]) err(`第 ${q.num} 題和第 ${seen[q.key]} 題題目、選項完全相同`); else seen[q.key] = q.num;
