@@ -15,7 +15,7 @@ const ZONES = {
     }
   },
   gsat: {
-    id: 'gsat', name: '學測', subjects: [['gsat-c', '國綜'], ['gsat-e', '英文'], ['gsat-ma', '數學A'], ['gsat-mb', '數學B'], ['gsat-s', '社會'], ['gsat-n', '自然']],
+    id: 'gsat', name: '學測', subjects: [['gsat-c', '國綜'], ['gsat-e', '英文'], ['gsat-ma', '數學A'], ['gsat-mb', '數學B'], ['gsat-m', '數學（110 以前）'], ['gsat-s', '社會'], ['gsat-n', '自然']],
     alone: true, bySection: true, multiName: '多選', solText: ['看參考答案', '寫'],
     note: '詳解由 Claude 撰寫，答案以大考中心公布為準。',
     source: () => `題目和答案出自大學入學考試中心 ${[...new Set(zoneSubjects(ZONES.gsat).flatMap(([id]) => subjects[id].chapters.map(c => c.name.split(' ')[0])))].join('、')} 學年度學科能力測驗。`,

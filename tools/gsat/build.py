@@ -3,7 +3,8 @@
 
 工作資料夾要有：
   src/<卷>.txt   題目。@p 6-8 接文章；@q 6 g=6-8 sec=單選題 接題目，再接 (A) (B)…。文意選填的選項寫在文章最後面，題目不用寫選項。
-                 @q 後面可以加：multi（答案只有一個的多選題）、keep（選項不打亂）、no=1（另外編號，例如中譯英）。
+                 @q 後面可以加：multi（答案只有一個的多選題）、keep（選項不打亂）、no=1（另外編號，例如中譯英）、
+                 as=A（考卷上印的編號）、alt=BC（官方公布也算對的另一組答案）。
                  非選擇題：題目後面加一行 =SOL，再接參考答案。
   keys.json      官方答案 {"113c": ["A", …, "ABC", "／"]}；選填題寫整串，例如 "-12"
   exp/<卷>.txt   詳解。@q 6 接詳解；@p 6-8 接「T: 文章標題」，下面可以再接翻譯或大意
@@ -16,8 +17,8 @@ import json, os, re, shutil, struct, sys
 sys.stdout.reconfigure(encoding='utf-8')
 WORK = sys.argv[1]
 QUIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'quiz')
-SUBJECT = {'c': ('國綜', '白話翻譯'), 'e': ('英文', '文章中文大意'), 'ma': ('數學A', ''), 'mb': ('數學B', ''), 's': ('社會', '補充'), 'n': ('自然', '補充')}
-MATH = ('ma', 'mb', 'n')
+SUBJECT = {'c': ('國綜', '白話翻譯'), 'e': ('英文', '文章中文大意'), 'ma': ('數學A', ''), 'mb': ('數學B', ''), 'm': ('數學', ''), 's': ('社會', '補充'), 'n': ('自然', '補充')}
+MATH = ('ma', 'mb', 'm', 'n')
 
 
 def blocks(path):
@@ -138,6 +139,8 @@ for paper in sys.argv[2:]:
             if n != last + 1:
                 f.append(f'n: {n}')
             last = n
+            if o.get('as'):
+                f.append(f'as: "{o["as"]}"')
         if g:
             f.append(f'g: "{g}"')
         f.append(f'q: {js(figs(stem.strip()))}')
@@ -151,7 +154,7 @@ for paper in sys.argv[2:]:
                 body.append(f'opts: [{", ".join(js(figs(x.strip())) for x in opts)}]')
             elif not banks.get(g):
                 bad.append(f'{k} 沒有選項也沒有 =SOL')
-            body.append(f'ans: "{key[n - 1]}"' + (', multi: true' if o.get('multi') or (o['sec'] == '多選題' and len(key[n - 1]) == 1) else '') + (', keep: true' if o.get('keep') else ''))
+            body.append(f'ans: "{key[n - 1]}"' + (', multi: true' if o.get('multi') or (o['sec'] == '多選題' and len(key[n - 1]) == 1) else '') + (f', alt: "{o["alt"]}"' if o.get('alt') else '') + (', keep: true' if o.get('keep') else ''))
         if not e:
             bad.append(f'{k} 沒有詳解')
         if not secs or secs[-1][0] != o['sec']:

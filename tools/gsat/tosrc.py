@@ -49,9 +49,16 @@ def num(t):  # Word 自動編號
     t = re.sub(r'^((?:\[(?:u|b|i)\])*)\[NUM \d+ lvl\d #(\d+) %1[.．]\]\s*', r'\1\2.[TAB]', t)
     return re.sub(r'\[NUM \d+ lvl\d #(\d+) \(%1\)\]\s*', lambda m: '(%s) ' % 'ABCDEFGHIJKL'[int(m.group(1)) - 1], t)
 
+def cut(t):  # 在換行處切開；文字框 [TXBX …] 裡面的換行不切，改成空格
+    d, o = 0, ''
+    for i, c in enumerate(t):
+        d += (c == '[') - (c == ']')
+        o += '\0' if d <= 0 and t.startswith('\\n', i) else c
+    return [x[1:] if k else x for k, x in enumerate(o.split('\0'))]
+
 lines = []
 for b in doc:
-    lines += b.split('\\n') if isinstance(b, str) else tbl(b)
+    lines += [x.replace('\\n', ' ') for x in cut(b)] if isinstance(b, str) else tbl(b)
 start = next((i for i, l in enumerate(lines) if re.search(r'第壹部分', l)), 0)
 out, sec, cur, g, gkey, n, skip, flags = [], '', None, None, None, 0, False, []
 SEC = re.compile(r'^\s*(?:第[壹貳參]部[分份]、?\s*(混合題|非選擇題)?|([一二三四五])、\s*([^（(]+?)\s*[（(](?:占|佔).*)')

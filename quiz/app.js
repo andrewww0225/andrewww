@@ -13,6 +13,7 @@ window.QUIZ = {
       if (q.ans && q.a === undefined && Array.isArray(q.opts)) {
         const picked = [...q.ans].map(c => q.opts[LETTERS.indexOf(c)]);
         q.a = picked.length > 1 || q.multi ? picked : picked[0]; // multi：多選題，就算答案只有一個
+        if (q.alt) q.alt = [...q.alt].map(c => q.opts[LETTERS.indexOf(c)]); // alt：官方公布也算對的另一組答案
       }
       const ans = Array.isArray(q.a) ? q.a : [q.a];
       if (q.sol !== undefined) { if (!String(q.sol).trim()) s.issues.push(`第 ${q.no || i + 1} 題沒有答案`); }
@@ -167,7 +168,7 @@ function pasHtml(q, open, done, attrs = '') {
 }
 const paperNo = q => `${q.paper} ${q.sec || ''}第 ${q.no} 題`; // 大轉：哪一份考卷的第幾題
 const srcLabel = q => q.paper ? `${paperNo(q)}・${q.chapter}` : q.rich ? `${q.chapter} ${examNo(q)}` : q.chapter;
-const examNo = q => q.no ? `${q.sec}第 ${q.no} 題` : `第 ${q.num} 題`; // no：另外編號的大題（學測的中譯英）
+const examNo = q => q.no || q.as ? `${q.sec}第 ${q.no || q.as} 題` : `第 ${q.num} 題`; // no：另外編號的大題（學測的中譯英）；as：考卷上印的編號（110 以前數學選填題的 A、B…）
 // 解析：預設把投影片放在文字上面；練習模式傳 false，圖改放到「下一題」按鈕下面，才不會把按鈕擠下去
 function expHtml(q, withSlides = true) {
   if (!q.exp) return '';
@@ -194,6 +195,7 @@ function shuffle(arr) {
 const ORDER_BOUND = /以上|皆是|皆非|皆對|皆錯|兩者|前述|選項|[（(][A-Ea-e][)）]/;
 const ORDER_BOUND_EN = /\b(none|all|both|neither) (of )?(the|these|above)\b.*(above|correct|listed|apply)|\ball above\b/i; // 大轉：None of the above…
 const answersOf = q => Array.isArray(q.a) ? q.a : [q.a];
+const answerText = q => listText(q, answersOf(q)) + (q.alt ? ' 或 ' + listText(q, q.alt) : '');
 // 統測有整組選項都是「①②」「甲、丙」這種組合的，照原本順序比較好找
 const COMBO = /^[①-⑳甲乙丙丁戊ⅠⅡⅢⅣA-E、，\s]+$/;
 const keepOrder = q => q.opts === TF_OPTS || q.fill || q.keep || (q.pas && q.pas.bank) || q.opts.some(o => ORDER_BOUND.test(o)) || (q.rich && (q.opts.every(o => COMBO.test(o)) || q.opts.some(o => ORDER_BOUND_EN.test(o))));
@@ -258,8 +260,8 @@ function buildItems(questions, size, bySection) {
 }
 
 function judge(item) {
-  const ans = answersOf(item.q);
-  item.correct = item.picked.length === ans.length && item.picked.every((p, k) => item.q.fill ? p === ans[k] : ans.includes(p));
+  const hit = ans => item.picked.length === ans.length && item.picked.every((p, k) => item.q.fill ? p === ans[k] : ans.includes(p));
+  item.correct = hit(answersOf(item.q)) || !!item.q.alt && hit(item.q.alt);
   item.judged = true;
   if (item.picked.length) record(item); // 模擬考沒寫的題目算錯，但不收進錯題本
 }
@@ -443,7 +445,7 @@ function renderBrowse(id) {
       <div class="q-meta"><span>${q.paper ? esc(paperNo(q)) : `${examNo(q)} ${multiTag(q)}`}</span>${w[q.key] ? `<span class="pill">錯過 ${w[q.key]} 次</span>` : ''}</div>
       ${stemHtml(q)}
       ${self ? (show ? solHtml(q) : '') : q.fill ? '' : `<div class="opts">${opts}</div>`}
-      ${show && !self ? `<div class="feedback ok">答案：${q.fill ? fillText(q, ans) : ans.map(a => LETTERS[q.opts.indexOf(a)]).join('')}${expHtml(q)}</div>` : ''}</div>`;
+      ${show && !self ? `<div class="feedback ok">答案：${q.fill ? fillText(q, ans) : [ans, q.alt].filter(Boolean).map(s => s.map(a => LETTERS[q.opts.indexOf(a)]).join('')).join(' 或 ')}${expHtml(q)}</div>` : ''}</div>`;
   }).join('');
   document.title = '瀏覽題庫｜' + s.name;
   $app.innerHTML = `
@@ -498,7 +500,7 @@ function pickOne(item, o) {
 const canConfirm = item => item.q.fill ? item.picked.length === item.q.a.length : item.picked.length > 0;
 function optButtons(item, idx, onPick) {
   if (item.q.fill) return fillPad(item, idx, onPick);
-  const ans = answersOf(item.q);
+  const ans = item.correct && item.q.alt ? item.picked : answersOf(item.q);
   return item.opts.map((o, k) => {
     let cls = 'opt';
     if (item.judged) {
@@ -514,7 +516,7 @@ function feedbackHTML(item) {
   if (!item.judged) return '';
   const exp = expHtml(item.q, false);
   if (item.correct) return `<div class="feedback ok">✓ 答對了${exp}</div>`;
-  return `<div class="feedback bad">✗ 答錯了，正確答案：${txt(item.q, listText(item.q, answersOf(item.q)))}${exp}</div>`;
+  return `<div class="feedback bad">✗ 答錯了，正確答案：${txt(item.q, answerText(item.q))}${exp}</div>`;
 }
 
 function renderPractice() {
@@ -625,7 +627,7 @@ function renderPracticeResult() {
 function reviewCard(t) {
   return `<div class="card">${t.q.rich ? `<div class="q-chapter">${esc(srcLabel(t.q))}</div>` : ''}${pasHtml(t.q, false, true)}${stemHtml(t.q)}
     ${t.q.sol !== undefined ? solHtml(t.q) : `<div class="muted">你的答案：${txt(t.q, listText(t.q, t.picked) || '未作答')}</div>
-    <div style="color:var(--ok);font-weight:bold">正確答案：${txt(t.q, listText(t.q, answersOf(t.q)))}</div>
+    <div style="color:var(--ok);font-weight:bold">正確答案：${txt(t.q, answerText(t.q))}</div>
     ${expHtml(t.q)}`}</div>`;
 }
 
