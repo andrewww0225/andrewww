@@ -77,6 +77,7 @@ select {
   border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; padding: 8px 14px;
   cursor: pointer; min-height: 44px; text-align: left;
 }
+.chip.later { border-style: dashed; }
 .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: bold; }
 .q-chapter { font-size: .82em; color: var(--muted); margin: -2px 0 6px; }
 .warn { background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .92em; }
@@ -229,4 +230,19 @@ select {
 .fig.tall img { max-width: min(100%, 420px); }
 .pill.good { background: var(--ok-soft); color: var(--ok); }
 .daily-size { margin: 14px 0 10px; }
+.daily-set { margin: 14px 0 10px; }
+.daily-set > div { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.daily-set select { padding: 10px 4px; font-size: 16px; }  /* 小於 16px 時 iPhone 點選單會自動放大畫面 */
+.daily-set b { flex: none; }
+.daily-set select:last-child { flex: 1; min-width: 0; }  /* 章節名長的時候縮短，不會撐破卡片 */
 .daily-size label { display: inline-flex; align-items: center; gap: 6px; }
+/* 大轉：數學式、計算題的答案 */
+math { font-size: 1.1em; font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Noto Sans Math', math; } /* 要有伸縮括號的數學字型，都是系統內建的 */
+.mb { overflow-x: auto; overflow-y: hidden; padding: 4px 0 7px 1em; white-space: nowrap; }  /* 太長的式子左右滑，不會撐破卡片 */
+.feedback.sol { background: var(--accent-soft); font-weight: normal; }
+.sol-a { font-size: 1.08em; white-space: pre-wrap; }
+.math-bad { color: var(--bad); }
+.sol .tbl th, .sol .tbl td { border-color: rgba(128, 128, 128, .5); }  /* 藍底上原本的框線看不清楚 */
+.btn.mark { flex: 1; }
+.btn.mark.ok { background: var(--ok); }
+.btn.mark.bad { background: var(--bad); }

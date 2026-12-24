@@ -15,19 +15,21 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
 | `style.css` | 全部樣式（含深色模式） |
 | `app.js` | 題庫註冊 `QUIZ.register`、路由、首頁／科目頁／練習／模擬考／錯題本／瀏覽題庫、`expHtml()` 解析 |
 | `eggs.js` | 彩蛋：隨機冒圖、音效 `EGG_SOUNDS`、音量、各圖比例面板 |
-| `tongce.js` | 二技統測的入口頁、每日 10 題、錯題 1／3／7／14 天再出現 |
+| `zones.js` | 考試專區（二技統測、大轉）：設定都在開頭的 `ZONES`，加上入口頁、每日題目、錯題 1／3／7／14 天再出現 |
+| `math.js` | `mathHtml()`：把 LaTeX 的一小部分轉成瀏覽器內建的數學式（MathML），沒有外部套件 |
 | `data/subjects.js` | 科目清單，順序＝首頁順序 |
 | `data/<科目>-ch<N>.js` | 一章一檔：`QUIZ.register({group, groupName, id, name, slides?, questions:[{q, opts, ans:"B", exp?}]})`，題目照課本原題號排 |
 | `data/tongce-<c 國文｜e 英文>-<學年>.js` | 二技統測考古題，一年一檔，格式見下面「二技統測」 |
-| `img/tongce/` | 統測題目附圖 |
+| `data/dz-<calc 微積分｜econ 經濟學>-<ntu 台大｜tcus 臺綜大｜ust 台聯大>-<學年>.js` | 大轉考古題，一份考卷一檔，格式見下面「大轉」 |
+| `img/tongce/`、`img/dazhuan/` | 統測、大轉的題目附圖（檔名 `dz-` 開頭的放 `img/dazhuan/`） |
 | `data/mat.js` | 彩蛋圖片清單（靜態網站讀不到資料夾，新增圖片要加在這） |
 | `data/essays.js` | 簡答題重點 `QUIZ_ESSAYS[科目id] = [{q, a(HTML), src}]`；有資料的科目才會在科目頁出現入口（`#/s/<科目>/essay`）。答案只照課本照片寫，不從選擇題推 |
 | `data/guesses.js` | Claude 推測之申論題 `QUIZ_GUESSES[科目id] = [{ch, q, a(HTML), src, star?}]`，入口 `#/s/<科目>/guess`，和簡答題共用 `renderEssay()`；只照課本照片寫 |
 | `mat/` | 彩蛋圖片與音效 |
 | `slides/<id>/p<N>.jpg` | 投影片頁圖；資料檔有 `slides` 時，exp 裡的「投影片 p16、p2～3」會顯示對應圖片 |
 
-- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`；統測是 `#/z/tongce`、`#/z/tongce/daily`。
-- 都存在 localStorage，手機和電腦不會同步：設定 `quiz:prefs`、錯題本 `quiz:wrong:<科目>`、統測每日進度 `quiz:daily:tongce`。
+- 路由：`#/`、`#/s/<科目>`、`#/s/<科目>/(practice|exam|wrong|browse)`；專區是 `#/z/<tongce｜dazhuan>`、`#/z/<專區>/daily`。
+- 都存在 localStorage，手機和電腦不會同步：設定 `quiz:prefs`、錯題本 `quiz:wrong:<科目>`、專區每日進度 `quiz:daily:<專區>`。
 
 ## 二技統測
 
@@ -47,12 +49,27 @@ GitHub Pages：https://andrewww0225.github.io/andrewww/（repo andrewww0225/andr
   4. 請沒看過答案的獨立代理先作答，和官方答案比對；再寫詳解，另外找獨立代理審。字音、字形、成語查教育部辭典。
   5. `build.py` 產生資料檔（印出的大題範圍要和考卷上寫的一樣），加進 `data/subjects.js`，跑 `check-bank.ps1`。
 
+## 大轉
+
+- 台大、臺綜大、台聯大 113～115 學年度轉學考：微積分 110 題、經濟學 208 題。每日預設微積分 3 題、經濟學 5 題。
+- 每日新題只出到「學到」的那一章，預設微積分到瑕積分、經濟學到生產理論（`ZONES.dazhuan.learned`），Andrew 可以在入口頁自己改。
+- 資料檔的欄位和統測一樣，不同的有：
+  - `ch`：章節，要寫 `ZONES.dazhuan.chapters` 裡有的名字（照上課順序）。`name` 是考卷。`no` 是原題號，`sec` 是原卷的大題。
+  - `math: true`：`$…$` 是行內數學式，`$$…$$` 獨立一行（太長可以左右滑）。錢的符號寫 `\$`。文字用 `R` 開頭的反引號（`String.raw`），反斜線不用寫兩次。
+  - `sol`：計算題、問答題的答案。沒有選項，先自己算，看答案後自己按對或錯；模擬考不會出。
+  - `tf: true／false`：是非題。
+- 考卷沒有官方解答，答案和詳解都是 Claude 寫的，頁面要保留這句話。答案的查法：微積分用數值計算驗算；經濟學由兩個代理各自解題，答案一樣才收。
+- 有爭議沒收的 8 題：台大 114 第 18 題；台大 115 第 12、17、25 題；臺綜大 114 第 21、34、39 題；臺綜大 115 第 12 題。
+- 不接 LoL 懲罰。
+- 行內數學式不會換行，超過手機寬度就改成 `$$…$$` 或拆成幾行。`math.js` 不認得的指令會顯示成原始文字，檢查工具會報錯。
+
 ## 工具（tools/，`.ps1` 用 Windows PowerShell 5.1 跑；`tongce/` 的 Python 用 `py -I` 跑）
 
 - 檢查題庫：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-bank.ps1`
-  - 用無頭 Edge 跑 `tools/check.html`（直接用網站的 app.js）。
+  - 用無頭 Edge 跑 `tools/check.html`（直接用網站的程式）。
   - 印出各章題數、答案分布、格式錯誤、重複題、缺少的投影片圖。
   - 統測題庫另外查：缺詳解、答案和官方 `key` 不同、詳解寫到選項字母、題組編號、標記沒成對、缺附圖。
+  - 大轉題庫另外查：缺詳解、章節不在清單、數學式轉不出來、詳解寫到選項字母、標記沒成對、缺附圖。
   - 新增或修改題庫後先跑這個，不用開瀏覽器。
   - 要用 PowerShell 工具跑（先設 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`）；從 Bash 呼叫會印「Could not read report」。
 - 投影片轉圖：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\pdf-pages.ps1 -Pdf <pdf> -OutDir quiz\slides\<id> -Pages "3,14,15"`
