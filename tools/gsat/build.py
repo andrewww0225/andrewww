@@ -60,6 +60,46 @@ def fig(m):
 
 
 figs = lambda t: re.sub(r'\[img:([\w.-]+)\]', fig, t)
+
+
+plain = lambda t: len(re.sub(r'\\[a-zA-Z]+|[{}^_ ]', '', t))
+
+
+def split_top(t):
+    parts, cur, depth = [], '', 0
+    for k in re.findall(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\\.|.', t, re.S):
+        if depth == 0 and k in '+-' and plain(cur) > 6:
+            parts.append(cur)
+            cur = ''
+        if k in '{([' or k == r'\left' or k == r'\{' or k.startswith(r'\begin'):
+            depth += 1
+        elif k in '})]' or k == r'\right' or k == r'\}' or k.startswith(r'\end'):
+            depth -= 1
+        cur += k
+    return parts + [cur]
+
+
+def split_math(m):  # 數學式不會自己換行，手機放不下。太長的在最外層的 = < > 這類符號前面拆成幾段，中間放零寬空格
+    t = m.group(1)
+    if plain(t) < 14:
+        return m.group(0)
+    parts, cur, depth = [], '', 0
+    for k in re.findall(r'\\(?:begin|end)\{\w+\}|\\[a-zA-Z]+|\\.|.', t, re.S):
+        if k in '{([' or k == r'\left' or k == r'\{' or k.startswith(r'\begin'):
+            depth += 1
+        elif k in '})]' or k == r'\right' or k == r'\}' or k.startswith(r'\end'):
+            depth -= 1
+        if depth == 0 and cur.strip() and k in ('=', '<', '>', r'\le', r'\ge', r'\approx', r'\Rightarrow', r'\ne'):
+            parts.append(cur)
+            cur = ''
+        cur += k
+    parts.append(cur)
+    if depth == 0:  # 拆完還是太長的，再從最外層的 ＋ － 前面拆
+        parts = [y for x in parts for y in (split_top(x) if plain(x) > 20 else [x])]
+    return '\u200b'.join(f'${x.strip()}$' for x in parts) if depth == 0 else m.group(0)
+
+
+wrap = lambda t: re.sub(r'(?<![\\$])\$(?!\$)((?:\\.|[^$\\])+)\$(?!\$)', split_math, t)
 keys = json.load(open(os.path.join(WORK, 'keys.json'), encoding='utf-8'))
 skips = json.load(open(os.path.join(WORK, 'skip.json'), encoding='utf-8')) if os.path.exists(os.path.join(WORK, 'skip.json')) else {}
 for paper in sys.argv[2:]:
@@ -75,6 +115,13 @@ for paper in sys.argv[2:]:
         banks[k[1:]] = bank
         pas.append(f'    {json.dumps(k[1:])}: {{title: {js(head[3:].strip())}, text: {js(figs(text.strip()))}' + (f',\n      bank: [{", ".join(js(o.strip()) for o in bank)}]' if bank else '')
                    + (f',\n      tr: {js(tr.strip())}' if tr.strip() else '') + '}')
+    order = [v['opt']['sec'] for k, v in src.items() if k[0] == 'q']
+    if sum(a != b for a, b in zip(order, order[1:])) > 5:  # 111 起的自然：單選、多選混著排，考卷上是同一大題「選擇題」
+        for v in src.values():
+            if v['opt'].get('sec') == '多選題':
+                v['opt']['multi'] = '1'
+            if v['opt'].get('sec') in ('單選題', '多選題'):
+                v['opt']['sec'] = '選擇題'
     last = 0
     for k in [k for k in src if k[0] == 'q']:
         o, g = src[k]['opt'], src[k]['opt'].get('g')
@@ -114,6 +161,8 @@ for paper in sys.argv[2:]:
     if bad:
         sys.exit('\n'.join([paper] + bad))
     skip = skips.get(paper, [])
+    if sub in MATH:
+        pas, qs = [[wrap(x) for x in a] for a in (pas, qs)]
     raw = any('R`' in x for x in pas + qs)
     out = f'''// 學科能力測驗 {name} {year} 學年度，{len(qs)} 題。題目和答案出自大學入學考試中心 https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634
 // 詳解（exp）、文章標題（title）和翻譯、大意（tr）由 Claude 撰寫；非選擇題的 sol 照大考中心的參考答案與評分原則整理。文字標記見 app.js 的 rich()

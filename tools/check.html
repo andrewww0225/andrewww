@@ -72,7 +72,7 @@
       if (q.no) { if (q.sol === undefined) err(`${n}另外編號（no），但沒有 sol`); }
       else if (q.sol !== undefined ? official !== '／' : (q.fill ?? q.ans) !== official) err(`${n}的答案寫 ${q.sol !== undefined ? '非選擇題' : q.fill ?? q.ans}，官方答案是 ${official}`);
       if (choice && (q.opts.length < 2 || [...q.ans].some(c => LETTERS.indexOf(c) >= q.opts.length))) err(`${n}的選項不足`);
-      if (choice && /多選/.test(q.sec + q.q) && !Array.isArray(q.a)) err(`${n}是多選題，但沒有標成多選`);
+      if (choice && /多選|應選/.test(q.sec + q.q) && !Array.isArray(q.a)) err(`${n}是多選題，但沒有標成多選`);
       if (!q.no && q.g !== groupOf(q.num)) err(`${n}的題組寫 ${q.g || '（無）'}，照題號應該是 ${groupOf(q.num) || '（無）'}`);
       const broken = html.match(/<code class="math-bad">(.*?)<\/code>/);
       if (broken) err(`${n}的數學式轉不出來：${broken[1]}`);
