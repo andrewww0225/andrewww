@@ -486,7 +486,8 @@ const multiTag = q => q.fill ? '<b>（選填）</b>' : Array.isArray(q.a) ? `<b>
 // 選填題：上面是要填的格子，下面是按鍵，按了就填進下一格
 function fillPad(item, idx, onPick) {
   const { q, picked, judged } = item;
-  const slots = q.a.map((a, k) => `<span class="slot${judged ? (picked[k] === a ? ' right' : ' wrong') : k === picked.length ? ' now' : ''}"><small>${q.num}-${k + 1}</small>${picked[k] || '&nbsp;'}</span>`).join('');
+  const nos = [...q.q.matchAll(/\\ans\{([^}]+)\}/g)].map(m => m[1]); // 題目裡印的格號
+  const slots = q.a.map((a, k) => `<span class="slot${judged ? (picked[k] === a ? ' right' : ' wrong') : k === picked.length ? ' now' : ''}"><small>${nos.length === q.a.length ? nos[k] : `${q.num}-${k + 1}`}</small>${picked[k] || '&nbsp;'}</span>`).join('');
   return `<div class="slots">${slots}</div>${judged ? '' : `<div class="pad">${FILL_KEYS.map((c, k) =>
     `<button onclick="${onPick}(${idx},${k})"${c === '⌫' ? ' aria-label="刪掉一格"' : ''}>${c}</button>`).join('')}</div>`}`;
 }
