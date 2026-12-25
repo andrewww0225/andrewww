@@ -123,8 +123,7 @@ for paper in sys.argv[2:]:
                 v['opt']['multi'] = '1'
             if v['opt'].get('sec') in ('單選題', '多選題'):
                 v['opt']['sec'] = '選擇題'
-    last = 0
-    for k in [k for k in src if k[0] == 'q']:
+    for i, k in enumerate(k for k in src if k[0] == 'q'):
         o, g = src[k]['opt'], src[k]['opt'].get('g')
         stem, _, sol = src[k]['text'].partition('\n=SOL\n')
         stem, *opts = re.split(r'(?m)^\([A-L]\) ', stem)
@@ -136,9 +135,8 @@ for paper in sys.argv[2:]:
             inside = [x[1:] for x in src if x[0] == 'p' and int(x[1:].split('-')[0]) <= n <= int(x[1:].split('-')[1])]
             if inside != ([g] if g else []):
                 bad.append(f'第 {n} 題的文章不對：{g} {inside}')
-            if n != last + 1:
+            if n != i + 1:  # 前面有題目沒收：之後每題都要寫原題號
                 f.append(f'n: {n}')
-            last = n
             if o.get('as'):
                 f.append(f'as: "{o["as"]}"')
         if g:
