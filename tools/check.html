@@ -77,7 +77,7 @@
       if (!q.no && q.g !== groupOf(q.num)) err(`${n}的題組寫 ${q.g || '（無）'}，照題號應該是 ${groupOf(q.num) || '（無）'}`);
       const broken = html.match(/<code class="math-bad">(.*?)<\/code>/);
       if (broken) err(`${n}的數學式轉不出來：${broken[1]}`);
-      const letter = choice && ((q.keep ? (q.exp || '').replace(/圖\([A-L]\)/g, '') : q.exp) + (q.pas && q.pas.tr || '')).match(LETTER_L);
+      const letter = choice && ((q.keep ? (q.exp || '').replace(/圖\([A-L]\)/g, '') : (q.exp || '').replace(/P\([A-L]\)/g, '')) + (q.pas && q.pas.tr || '')).match(LETTER_L);
       if (letter) err(`${n}的詳解提到選項字母「${letter[0]}」`);
       checkMarks(q, n, [q.q, ...q.opts, q.exp, q.sol || '', q.pas ? q.pas.text + (q.pas.tr || '') : ''].join('\n'));
     });
